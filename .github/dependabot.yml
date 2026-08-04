@@ -20,3 +20,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # pyproject caps the interpreter at <3.14. Moving the base image ahead of
+      # that cap breaks resolution, so the two move together in one PR — not on
+      # Dependabot's schedule.
+      - dependency-name: python
+        versions: [">=3.14"]
