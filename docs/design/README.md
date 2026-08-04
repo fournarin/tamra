@@ -19,3 +19,9 @@ write, the design isn't ready.
 | --- | --- | --- |
 | [000](./000-clean-room-protocol.md) | Clean-room protocol | Accepted |
 | [001](./001-tech-stack.md) | Storage, queue, and model stack | Accepted |
+| [002](./002-data-model-and-ingestion.md) | Data model and ingestion | Accepted |
+| [003](./003-retrieval-and-grounding.md) | Retrieval and grounding | Accepted |
+
+002 and 003 were written as a pair. The schema is decided by what retrieval
+needs at query time, so designing them apart would have meant designing one of
+them twice.
