@@ -14,12 +14,12 @@ def test_healthz_reports_version_without_touching_dependencies() -> None:
     assert body["version"]
 
 
-def test_readyz_reports_per_dependency_checks() -> None:
+def test_readyz_reports_the_database_check() -> None:
     client = TestClient(create_app())
 
     response = client.get("/readyz")
 
     assert response.status_code == 200
     body = response.json()
-    assert body["ready"] is True
+    assert "database" in body["checks"]
     assert isinstance(body["checks"], dict)

@@ -12,6 +12,30 @@ concurrency:
 jobs:
   python:
     runs-on: ubuntu-latest
+
+    services:
+      # The schema is mostly Postgres-specific — generated columns, HNSW,
+      # partial indexes, CHECK constraints — so the tests that matter here can
+      # only run against the real thing. Published on 5432 inside the runner;
+      # the offset in docker-compose.yml exists to dodge a developer's local
+      # server, which a runner does not have.
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: tamra
+          POSTGRES_PASSWORD: tamra
+          POSTGRES_DB: tamra
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tamra -d tamra"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      TAMRA_DATABASE_URL: postgresql+psycopg://tamra:tamra@localhost:5432/tamra
+
     steps:
       - uses: actions/checkout@v7
 

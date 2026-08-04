@@ -27,12 +27,15 @@ class Settings(BaseSettings):
     environment: Environment = "local"
     log_level: str = "INFO"
 
+    # Host ports are offset from the Postgres and Redis defaults because
+    # docker-compose.yml publishes them there — see the comment on its postgres
+    # service for why.
     database_url: str = Field(
-        default="postgresql+psycopg://tamra:tamra@localhost:5432/tamra",
+        default="postgresql+psycopg://tamra:tamra@localhost:5433/tamra",
         description="Postgres DSN. Also hosts the pgvector index — see docs/design/001.",
     )
     redis_url: str = Field(
-        default="redis://localhost:6379/0",
+        default="redis://localhost:6380/0",
         description="Redis DSN. Cache plus the arq job queue.",
     )
 
