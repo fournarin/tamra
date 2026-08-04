@@ -1,5 +1,9 @@
 # tamra
 
+[![CI](https://github.com/fournarin/tamra/actions/workflows/ci.yml/badge.svg)](https://github.com/fournarin/tamra/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.12%2B-3776AB)](./pyproject.toml)
+[![Licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
+
 **Document Q&A that cites its sources — and abstains when it can't.**
 
 > ⚠️ **Phase 0.** Skeleton, CI, and the first design records are in place. The
@@ -59,7 +63,7 @@ reasoning — and what it costs — is in
 Requires Docker. No GPU, no API key.
 
 ```bash
-git clone <repo> && cd tamra
+git clone https://github.com/fournarin/tamra.git && cd tamra
 docker compose up -d --wait
 curl localhost:8000/healthz
 ```
