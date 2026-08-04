@@ -18,9 +18,16 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+          cache-dependency-glob: pyproject.toml
 
+      # The runner's system Python is externally managed (PEP 668), so
+      # `uv pip install --system` is refused. Install into a venv and put it on
+      # PATH for the steps that follow.
       - name: Install
-        run: uv pip install --system ".[dev]"
+        run: |
+          uv venv
+          uv pip install ".[dev]"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Lint
         run: |
