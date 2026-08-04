@@ -127,10 +127,11 @@ tuned-then-drifted weighting is harder to notice than a crude one that was
 never tuned.
 
 **Dense retrieval only.** Simpler, one index, no segmenter dependency. It fails
-precisely where this domain is least forgiving: part numbers, error codes, and
-model identifiers are near-meaningless to an embedding model and exactly
-matchable lexically. A user searching for `E-042` should not get semantic
-neighbours of the concept of error codes.
+precisely where this domain is least forgiving: a regulation is a numbered
+structure, and `ข้อ 21` and `ข้อ 22` sit at effectively the same point in vector
+space while meaning entirely different things. Clause references are exactly
+matchable lexically and near-meaningless to an embedding model. A reader asking
+about `ข้อ 21` must not be handed the clause next to it.
 
 **LLM-as-judge for the relevance decision.** Better judgement than a threshold,
 in principle. It puts a model call on the critical path of every query, and
@@ -139,9 +140,9 @@ the eval harness can score the judge against the golden set.
 
 **Always answer, attach a confidence score.** The common design, and the reason
 it is common is that it never has to say no. Users do not read confidence
-scores — a hedged wrong answer about a lockout procedure is acted on exactly
-like a confident one. Abstention has to be a behaviour, not a number in a
-corner of the UI.
+scores — a hedged wrong answer about whether a grade-point average is below the
+dismissal threshold is acted on exactly like a confident one. Abstention has to
+be a behaviour, not a number in a corner of the UI.
 
 **Gate 2 only, no floor.** One gate is less machinery, and the citation check
 does catch ungrounded answers. It also pays for a model call on every query

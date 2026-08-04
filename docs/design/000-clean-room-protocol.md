@@ -60,8 +60,10 @@ using it would be the wrong lesson to draw.
 - Slower. Modules get designed twice — once professionally, once here.
 - Better artifact. The design records exist because of a legal constraint, but
   they are the part of this repository a reviewer learns the most from.
-- The corpus is weaker than the original's. Public safety and maintenance
-  documents are messier and less consistent than a curated internal set, which
-  makes the retrieval problem harder and the evaluation numbers more honest.
+- The corpus cannot be the original's, and rule 4 rules out most of what could
+  have replaced it directly. That constraint drove the domain choice in
+  [record 004](./004-corpus-domain.md), which turned out to be the better
+  problem — near-duplicate regulations across institutions are harder to
+  retrieve over than one curated internal set.
 - Some capabilities are simply out of reach here and are not attempted. They
   are listed as non-goals in the README rather than left as implied gaps.

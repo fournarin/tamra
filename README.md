@@ -16,9 +16,15 @@
 
 Retrieval-augmented generation is easy to demo and hard to trust. Wire a
 retriever to a prompt to an LLM and you get fluent answers on the first try —
-including for questions the documents never addressed. In a domain where the
-documents are maintenance procedures and safety instructions, a confident wrong
-answer is worse than no answer.
+including for questions the documents never addressed.
+
+The corpus here is Thai higher-education academic regulations, chosen because
+it punishes every shortcut ([record 004](./docs/design/004-corpus-domain.md)).
+Answers turn on clause numbers, where `ข้อ 21` and `ข้อ 22` are adjacent in
+vector space and unrelated in meaning. Different universities answer the same
+question differently, so an answer without a citation cannot be used at all.
+And a wrong answer about whether a grade-point average clears the dismissal
+threshold changes what someone does about their degree.
 
 `tamra` treats that as the central engineering problem rather than a caveat in
 the README:

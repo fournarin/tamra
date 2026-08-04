@@ -18,10 +18,10 @@ from tamra.db.models import Chunk, Document, DocumentStatus, ErrorKind, IngestJo
 async def _document(session: AsyncSession, *, sha256: str | None = None) -> Document:
     document = Document(
         sha256=sha256 or uuid.uuid4().hex * 2,
-        title="Pump maintenance procedure",
-        filename="pump.pdf",
+        title="ข้อบังคับว่าด้วยการศึกษาระดับปริญญาตรี",
+        filename="undergraduate-regulations.pdf",
         mime="application/pdf",
-        storage_key="local/pump.pdf",
+        storage_key="local/undergraduate-regulations.pdf",
         status=DocumentStatus.READY,
     )
     session.add(document)
@@ -33,10 +33,10 @@ async def _chunk(session: AsyncSession, document: Document, **kwargs: object) ->
     defaults: dict[str, object] = {
         "document_id": document.id,
         "ordinal": 0,
-        "text": "Shut off the main valve before opening the housing.",
-        "token_count": 11,
+        "text": "ข้อ 21 นักศึกษาต้องลงทะเบียนเรียนไม่น้อยกว่าเก้าหน่วยกิตต่อภาคการศึกษาปกติ",
+        "token_count": 18,
         "char_start": 0,
-        "char_end": 51,
+        "char_end": 62,
     }
     chunk = Chunk(**{**defaults, **kwargs})  # type: ignore[arg-type]
     session.add(chunk)
@@ -119,7 +119,7 @@ class TestChunk:
 class TestThaiLexicalIndex:
     """The reason ``lexeme_source`` exists at all — design record 002."""
 
-    THAI = "เครื่องจักรหยุดทำงาน"
+    THAI = "การลงทะเบียนเรียนล่าช้า"
 
     async def test_unsegmented_thai_collapses_to_a_single_token(
         self, session: AsyncSession
@@ -142,7 +142,7 @@ class TestThaiLexicalIndex:
         matched = await session.scalar(
             sa.select(
                 sa.func.to_tsvector("simple", self.THAI).op("@@")(
-                    sa.func.plainto_tsquery("simple", "เครื่องจักร")
+                    sa.func.plainto_tsquery("simple", "ลงทะเบียน")
                 )
             )
         )
@@ -155,7 +155,7 @@ class TestThaiLexicalIndex:
             session,
             document,
             text=self.THAI,
-            lexeme_source="เครื่องจักร หยุด ทำงาน",
+            lexeme_source="การ ลงทะเบียน เรียน ล่าช้า",
         )
 
         hits = await session.scalar(
@@ -163,7 +163,7 @@ class TestThaiLexicalIndex:
             .select_from(Chunk)
             .where(
                 Chunk.document_id == document.id,
-                Chunk.tsv.op("@@")(sa.func.plainto_tsquery("simple", "เครื่องจักร")),
+                Chunk.tsv.op("@@")(sa.func.plainto_tsquery("simple", "ลงทะเบียน")),
             )
         )
         assert hits == 1
@@ -171,16 +171,16 @@ class TestThaiLexicalIndex:
     async def test_the_generated_column_tracks_its_source(self, session: AsyncSession) -> None:
         """``tsv`` is computed by Postgres, so it cannot drift from the text."""
         document = await _document(session)
-        chunk = await _chunk(session, document, lexeme_source="ปั๊ม น้ำ")
+        chunk = await _chunk(session, document, lexeme_source="หน่วย กิต")
 
         await session.execute(
-            sa.update(Chunk).where(Chunk.id == chunk.id).values(lexeme_source="วาล์ว หลัก")
+            sa.update(Chunk).where(Chunk.id == chunk.id).values(lexeme_source="คะแนน เฉลี่ย สะสม")
         )
 
         hits = await session.scalar(
             sa.select(sa.func.count())
             .select_from(Chunk)
-            .where(Chunk.tsv.op("@@")(sa.func.plainto_tsquery("simple", "วาล์ว")))
+            .where(Chunk.tsv.op("@@")(sa.func.plainto_tsquery("simple", "คะแนน")))
         )
         assert hits == 1
 
