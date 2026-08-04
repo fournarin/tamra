@@ -17,6 +17,12 @@ node_modules/
 .env
 .env.local
 
+# Personal planning notes — phase plan, workflow, repo runbook. Kept beside the
+# code so a session opened here can read them, out of the repository because
+# they are working notes rather than project documentation.
+# Warning: `git clean -xdf` deletes ignored files, including these.
+/.notes/
+
 # Ingested artifacts and downloaded model weights — never commit these.
 # Anchored to the repository root: an unanchored `models/` also matched
 # src/tamra/db/models/, which silently excluded a source package from the
