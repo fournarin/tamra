@@ -58,11 +58,20 @@ done < <(git ls-files 'data/corpus/*' | grep -v 'SOURCES.md$')
 
 echo
 echo "== 4. History is clean =="
-authors=$(git log --format='%ae' | sort -u)
-if [ "$(echo "$authors" | wc -l | tr -d ' ')" -eq 1 ]; then
-  ok "single author: $authors"
+# What this is actually looking for is history imported from somewhere else —
+# a repository copied in with its commits, which would carry its contributors'
+# addresses. Requiring exactly one author does not express that: merging
+# through the GitHub API attributes commits to the account's noreply address,
+# and Dependabot is a legitimate author. Allow the maintainer and bots by
+# pattern, and fail on anything that is neither.
+maintainer=$(git config user.email)
+unexpected=$(git log --format='%ae' | sort -u \
+  | grep -vE '(\[bot\]@|@users\.noreply\.github\.com$)' \
+  | grep -vFx "$maintainer" || true)
+if [ -z "$unexpected" ]; then
+  ok "no unexpected authors in history"
 else
-  bad "multiple authors in history:"; note "$authors"
+  bad "authors that are neither the maintainer nor a bot:"; note "$unexpected"
 fi
 
 if git log --format='%s' | grep -qiE '^(wip|fixup|squash|temp|asdf)'; then
