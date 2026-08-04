@@ -44,6 +44,13 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 
+[tool.ruff.lint.isort]
+# Declared rather than inferred from `src`. The inference disagreed between a
+# local editable install and CI's non-editable one — same ruff version, same
+# config, different verdict on whether `tamra` is first-party. A lint rule that
+# gates merges cannot depend on how the package happens to be installed.
+known-first-party = ["tamra"]
+
 [tool.ruff.lint.per-file-ignores]
 # Migrations are generated. A SQL predicate split across lines to satisfy a
 # line-length rule is harder to compare against the constraint it creates, and
