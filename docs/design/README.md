@@ -1,0 +1,21 @@
+# Design records
+
+One file per decision, numbered in the order it was made. Never edited after
+the fact — a decision that turns out wrong gets a new record that supersedes
+the old one, and the old one stays put. The point is the reasoning trail, not a
+tidy final state.
+
+Every record answers four questions:
+
+1. **Context** — what forced a decision
+2. **Decision** — what was chosen
+3. **Alternatives** — what was rejected, and the specific reason
+4. **Consequences** — what this costs, including what it makes harder
+
+House rule: **the record is written before the code.** If the record is hard to
+write, the design isn't ready.
+
+| # | Record | Status |
+| --- | --- | --- |
+| [000](./000-clean-room-protocol.md) | Clean-room protocol | Accepted |
+| [001](./001-tech-stack.md) | Storage, queue, and model stack | Accepted |

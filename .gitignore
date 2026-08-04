@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+
+# Local config & secrets
+.env
+.env.local
+
+# Ingested artifacts and model caches — never commit these
+data/uploads/
+data/index/
+models/
+
+# OS
+.DS_Store

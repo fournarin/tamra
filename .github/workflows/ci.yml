@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv pip install --system ".[dev]"
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Type check
+        run: mypy
+
+      - name: Test
+        run: pytest
+
+  compose:
+    # The one-command quickstart in the README is a promise. This job proves it
+    # still holds on a machine that has never seen the project.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Boot the stack
+        run: docker compose up -d --wait --wait-timeout 180
+
+      - name: Probe the API
+        run: curl --fail --silent --show-error http://localhost:8000/healthz
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
