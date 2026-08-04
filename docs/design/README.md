@@ -21,7 +21,14 @@ write, the design isn't ready.
 | [001](./001-tech-stack.md) | Storage, queue, and model stack | Accepted |
 | [002](./002-data-model-and-ingestion.md) | Data model and ingestion | Accepted |
 | [003](./003-retrieval-and-grounding.md) | Retrieval and grounding | Accepted |
+| [004](./004-corpus-domain.md) | Corpus domain | Accepted |
 
 002 and 003 were written as a pair. The schema is decided by what retrieval
 needs at query time, so designing them apart would have meant designing one of
 them twice.
+
+004 came later and changed the domain their examples were drawn from. The
+decisions in 002 and 003 were unaffected — the useful test of whether they were
+designed or merely fitted to a corpus — and only their illustrations were
+updated. That is a factual correction, not a revision: a decision that turns
+out wrong still gets a new record rather than an edit.

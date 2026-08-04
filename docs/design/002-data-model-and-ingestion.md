@@ -76,11 +76,11 @@ embedding, so the vector index stays proportional to the retrievable set.
 ### Thai text and Postgres full-text search
 
 Postgres ships no Thai configuration, and Thai does not put spaces between
-words. `to_tsvector('simple', 'เครื่องจักรหยุดทำงาน')` produces **one** token
-for a phrase containing at least three. Lexical search over Thai is not merely
-weak in the default setup — it does not function.
+words. `to_tsvector('simple', 'การลงทะเบียนเรียนล่าช้า')` produces **one** token
+for a phrase containing four. Lexical search over Thai is not merely weak in the
+default setup — it does not function.
 
-At ingest time, Thai runs is segmented with PyThaiNLP and stored space-joined
+At ingest time, Thai runs are segmented with PyThaiNLP and stored space-joined
 in `lexeme_source`. `tsv` is a generated column over that with the `simple`
 configuration. English passes through the same path unchanged, so a document
 mixing both languages needs no special case.

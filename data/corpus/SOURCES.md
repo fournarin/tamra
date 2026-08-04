@@ -1,18 +1,35 @@
 # Corpus sources
 
-Every document under `data/corpus/` is listed here with its origin and licence
-before it is added. A file with no row in this table does not belong in the
-repository — see [design record 000](../../docs/design/000-clean-room-protocol.md).
+The corpus is Thai higher-education academic regulations — see
+[design record 004](../../docs/design/004-corpus-domain.md) for why this domain
+and not another, and [record 000](../../docs/design/000-clean-room-protocol.md)
+for the rule this file enforces.
 
-Two kinds of document are allowed:
+Every document under `data/corpus/` is listed here **before** it is added. A
+file with no row in this table does not belong in the repository, and
+`scripts/pre-publish-check.sh` fails the push if one appears.
 
-- **Published** — publicly available, with terms that permit redistribution.
-  Record the URL and the retrieval date.
-- **Synthetic** — written for this project. Record it as such so no reader
-  mistakes it for a real operating procedure.
+## What may be added
 
-Nothing else. In particular: no document from any employer, past or present.
+**Regulations of Thai state agencies.** Ministry regulations, announcements,
+and orders (อว.), and the academic regulations published by public
+universities. Thai Copyright Act §7(1)–(2) places these outside copyright
+altogether — not a permissive licence that could be revoked, but material
+copyright never attached to. Record the §7 basis and the source URL.
 
-| File | Kind | Origin | Licence / terms | Added |
-| --- | --- | --- | --- | --- |
-| _(empty — populated in Phase 1)_ | | | | |
+**Documents written for this project.** Marked synthetic, so that no reader
+mistakes one for a regulation that governs anyone.
+
+Nothing else. In particular: nothing from any employer, past or present, and
+nothing from a private institution, whose publications §7 does not cover.
+
+## Effective dates are part of the record
+
+Regulations are amended. A superseded clause cited confidently is exactly the
+failure this project exists to prevent, so each row carries the version and its
+effective date, and the retrieval date fixes what was current when the document
+was captured.
+
+| File | Kind | Origin | Basis | Version / effective | Retrieved |
+| --- | --- | --- | --- | --- | --- |
+| _(empty — populated in Phase 1)_ | | | | | |
