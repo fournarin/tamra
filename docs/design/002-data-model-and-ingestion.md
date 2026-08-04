@@ -38,8 +38,19 @@ chunks      id · document_id · parent_id (self-FK, null for parents)
 ingest_jobs id · document_id · state · stage · progress · attempt
             error_kind · error_detail · idempotency_key (unique)
 
-users · chat_sessions · messages · audit_log
+users · chat_sessions · messages · message_citations · audit_log
 ```
+
+`message_citations` stores the document reference and span alongside
+`chunk_id` rather than only pointing at the chunk. Re-ingestion rewrites
+chunks, so a citation resolvable only through a live chunk row would break on
+every re-index, and an answer would quietly lose the evidence it was accepted
+on.
+
+`messages.outcome` records which gate a turn ended at — answered, abstained for
+want of evidence, or abstained because the answer cited nothing that was
+provided. That column is what makes false-answer rate a query rather than a
+log-scraping exercise once the evaluation harness exists.
 
 **`char_start` / `char_end` are offsets into the document's extracted text**,
 which is written to object storage as an artifact at parse time rather than

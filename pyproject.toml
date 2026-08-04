@@ -11,6 +11,12 @@ dependencies = [
     "pydantic>=2.10",
     "pydantic-settings>=2.6",
     "structlog>=24.4",
+    # psycopg 3 drives both the async application engine and Alembic's sync
+    # engine, so one DSN serves both.
+    "sqlalchemy[asyncio]>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.14",
+    "pgvector>=0.3.6",
 ]
 
 [project.optional-dependencies]
@@ -37,6 +43,20 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+# Declared rather than inferred from `src`. The inference disagreed between a
+# local editable install and CI's non-editable one — same ruff version, same
+# config, different verdict on whether `tamra` is first-party. A lint rule that
+# gates merges cannot depend on how the package happens to be installed.
+known-first-party = ["tamra"]
+
+[tool.ruff.lint.per-file-ignores]
+# Migrations are generated. A SQL predicate split across lines to satisfy a
+# line-length rule is harder to compare against the constraint it creates, and
+# reformatting generated output invites hand-editing it for style — which is
+# how a migration diverges from the model it came from.
+"alembic/versions/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

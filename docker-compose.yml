@@ -8,7 +8,13 @@ services:
       POSTGRES_PASSWORD: tamra
       POSTGRES_DB: tamra
     ports:
-      - "5432:5432"
+      # Published on 5433, not 5432. A machine with Postgres already installed
+      # binds 127.0.0.1:5432 specifically, which wins over Docker's bind to
+      # *:5432 — connections to localhost then reach the local server and fail
+      # with `role "tamra" does not exist`, which reads like a credentials
+      # problem and is not one. Container-to-container traffic is unaffected
+      # and still uses 5432.
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -21,7 +27,8 @@ services:
     image: redis:7-alpine
     command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "6379:6379"
+      # Offset for the same reason as Postgres above.
+      - "6380:6379"
     volumes:
       - redisdata:/data
     healthcheck:
