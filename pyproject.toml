@@ -65,6 +65,15 @@ strict = true
 warn_unused_ignores = true
 disallow_untyped_defs = true
 
+[tool.coverage.run]
+# SQLAlchemy drives async I/O across a greenlet switch, and coverage cannot
+# follow one unless told to. Without this every `await` that touches the
+# database reports as never executed — so the lines this gate exists to protect
+# are exactly the ones it stops seeing, and the percentage quietly stops
+# meaning what it says. Found while covering the readiness probe, whose one
+# database call was reported unexecuted by a test that asserts its result.
+concurrency = ["greenlet"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]

@@ -13,8 +13,10 @@ from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
+from alembic.script import ScriptDirectory
 
 from tamra.db.base import Base
+from tamra.db.revision import EXPECTED_REVISION
 
 
 def _alembic_config() -> Config:
@@ -36,6 +38,20 @@ def test_models_and_migrations_agree(test_database_url: str) -> None:
     engine.dispose()
 
     assert diff == [], f"models and migrations have drifted: {diff}"
+
+
+def test_the_expected_revision_is_the_current_head() -> None:
+    """Keeps the constant the readiness probe compares against honest.
+
+    ``EXPECTED_REVISION`` is declared in source rather than read from
+    ``alembic/`` at runtime, because the API image ships ``src/`` alone. The
+    cost of that is a constant someone can forget to update when adding a
+    migration — so forgetting fails here, loudly, instead of turning the
+    readiness probe into a lie that reports a stale schema as ready.
+    """
+    head = ScriptDirectory.from_config(_alembic_config()).get_current_head()
+
+    assert head == EXPECTED_REVISION
 
 
 def test_downgrade_reverses_upgrade(test_database_url: str) -> None:
