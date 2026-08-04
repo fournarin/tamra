@@ -17,10 +17,13 @@ node_modules/
 .env
 .env.local
 
-# Ingested artifacts and model caches — never commit these
-data/uploads/
-data/index/
-models/
+# Ingested artifacts and downloaded model weights — never commit these.
+# Anchored to the repository root: an unanchored `models/` also matched
+# src/tamra/db/models/, which silently excluded a source package from the
+# repository while it stayed present in every working tree that created it.
+/data/uploads/
+/data/index/
+/models/
 
 # OS
 .DS_Store
