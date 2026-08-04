@@ -10,7 +10,8 @@ development one.
 """
 
 import os
-from collections.abc import AsyncIterator, Iterator
+import uuid
+from collections.abc import AsyncIterator, Callable, Iterator
 from urllib.parse import urlsplit, urlunsplit
 
 import pytest
@@ -20,6 +21,7 @@ from alembic.config import Config
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from tamra.core.config import get_settings
+from tamra.db.session import get_engine
 
 TEST_DATABASE = "tamra_test"
 
@@ -56,6 +58,54 @@ def test_database_url() -> Iterator[str]:
     admin.dispose()
     os.environ.pop("TAMRA_DATABASE_URL", None)
     get_settings.cache_clear()
+
+
+@pytest.fixture
+async def blank_database(test_database_url: str) -> AsyncIterator[str]:
+    """An empty database, created and dropped around one test.
+
+    The readiness probe's interesting answers are the ones it gives about a
+    database that is *not* ready, and those states cannot be faked: an empty
+    ``alembic_version`` and a missing one are different rows in ``pg_catalog``,
+    and only Postgres can tell them apart.
+    """
+    name = f"tamra_probe_{uuid.uuid4().hex[:8]}"
+    admin = sa.create_engine(
+        _with_database(test_database_url, "postgres"), isolation_level="AUTOCOMMIT"
+    )
+    with admin.connect() as conn:
+        conn.execute(sa.text(f'CREATE DATABASE "{name}"'))
+
+    yield _with_database(test_database_url, name)
+
+    with admin.connect() as conn:
+        conn.execute(sa.text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
+    admin.dispose()
+
+
+@pytest.fixture
+async def app_pointed_at(
+    test_database_url: str,
+) -> AsyncIterator[Callable[[str], None]]:
+    """Repoint the application's engine at a chosen database for one test.
+
+    ``/readyz`` reads through ``get_engine()``, which is process-wide and
+    cached, so observing the probe against a particular database means
+    replacing that engine rather than passing one in. Restoring it afterwards
+    is what stops these tests leaking their database choice into whichever test
+    happens to run next — the coupling that let a probe assertion pass for
+    reasons unrelated to the probe.
+    """
+
+    def use(url: str) -> None:
+        os.environ["TAMRA_DATABASE_URL"] = url
+        get_settings.cache_clear()
+        get_engine.cache_clear()
+
+    yield use
+
+    await get_engine().dispose()
+    use(test_database_url)
 
 
 @pytest.fixture
