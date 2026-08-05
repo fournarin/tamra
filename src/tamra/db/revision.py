@@ -11,6 +11,6 @@ The cost is a constant that has to move when a migration is added.
 forgetting turns CI red rather than turning the readiness probe into a lie.
 """
 
-EXPECTED_REVISION = "0001"
+EXPECTED_REVISION = "0002"
 
 __all__ = ["EXPECTED_REVISION"]

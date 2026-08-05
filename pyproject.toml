@@ -17,6 +17,10 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "alembic>=1.14",
     "pgvector>=0.3.6",
+    # newmm is dictionary-based and ships inside the package: deterministic, and
+    # no model download on the path record 001 gives a reviewer five minutes to
+    # walk. Design record 005.
+    "pythainlp>=5.3",
 ]
 
 [project.optional-dependencies]
@@ -73,6 +77,12 @@ disallow_untyped_defs = true
 # meaning what it says. Found while covering the readiness probe, whose one
 # database call was reported unexecuted by a test that asserts its result.
 concurrency = ["greenlet"]
+
+[[tool.mypy.overrides]]
+# PyThaiNLP ships no type information. tamra.text is typed at its own boundary,
+# so the untyped surface stops at one module instead of spreading to callers.
+module = ["pythainlp.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
