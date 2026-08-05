@@ -70,13 +70,16 @@ warn_unused_ignores = true
 disallow_untyped_defs = true
 
 [tool.coverage.run]
-# SQLAlchemy drives async I/O across a greenlet switch, and coverage cannot
-# follow one unless told to. Without this every `await` that touches the
-# database reports as never executed — so the lines this gate exists to protect
-# are exactly the ones it stops seeing, and the percentage quietly stops
-# meaning what it says. Found while covering the readiness probe, whose one
-# database call was reported unexecuted by a test that asserts its result.
-concurrency = ["greenlet"]
+# SQLAlchemy drives async I/O across a greenlet switch and blocking file I/O
+# runs in a worker thread, and coverage follows neither unless told to. Without
+# this the lines the gate exists to protect are exactly the ones it stops
+# seeing, and the percentage quietly stops meaning what it says.
+#
+# Both are listed because naming any of them replaces the default rather than
+# adding to it: an earlier version of this line said `["greenlet"]` alone,
+# which silently switched off the thread tracing that had been on all along and
+# reported the storage backend at 64% while its tests exercised every line.
+concurrency = ["thread", "greenlet"]
 
 [[tool.mypy.overrides]]
 # PyThaiNLP ships no type information. tamra.text is typed at its own boundary,
