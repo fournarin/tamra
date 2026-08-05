@@ -24,6 +24,7 @@ write, the design isn't ready.
 | [004](./004-corpus-domain.md) | Corpus domain | Accepted |
 | [005](./005-thai-text-preprocessing.md) | Thai text preprocessing | Accepted, composite notation superseded by [006](./006-clause-composite-encoding.md) |
 | [006](./006-clause-composite-encoding.md) | Clause composite encoding | Accepted |
+| [007](./007-parsing-and-the-text-artifact.md) | Parsing and the text artifact | Accepted |
 
 002 and 003 were written as a pair. The schema is decided by what retrieval
 needs at query time, so designing them apart would have meant designing one of
