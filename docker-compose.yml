@@ -37,10 +37,32 @@ services:
       timeout: 3s
       retries: 10
 
+  # Applying migrations is a deploy step, not a boot step. Running
+  # `alembic upgrade head` from the API's entrypoint instead would have every
+  # replica race to apply the same DDL, and would report a migration failure as
+  # an application that will not start. A one-shot service that must exit
+  # cleanly before the API starts keeps the two separable.
+  #
+  # Same image as the API, so the schema is always applied by the revision the
+  # running code was built with.
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: tamra-api
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      TAMRA_DATABASE_URL: postgresql+psycopg://tamra:tamra@postgres:5432/tamra
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
   api:
     build:
       context: .
       dockerfile: Dockerfile.api
+    image: tamra-api
     environment:
       TAMRA_DATABASE_URL: postgresql+psycopg://tamra:tamra@postgres:5432/tamra
       TAMRA_REDIS_URL: redis://redis:6379/0
@@ -51,8 +73,14 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    # Readiness, not liveness. Nothing here restarts an unhealthy container, so
+    # the stricter probe costs nothing — and it is what makes `up --wait` return
+    # only once the stack can actually answer, rather than once a process has
+    # bound a port.
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/healthz')"]
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/readyz')"]
       interval: 10s
       timeout: 3s
       retries: 5

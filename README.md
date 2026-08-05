@@ -70,12 +70,17 @@ Requires Docker. No GPU, no API key.
 
 ```bash
 git clone https://github.com/fournarin/tamra.git && cd tamra
-docker compose up -d --wait
-curl localhost:8000/healthz
+docker compose up -d --build --wait
+curl localhost:8000/readyz
 ```
 
-CI runs exactly these commands on a clean machine every push, so the quickstart
-cannot silently rot.
+The stack applies its own migrations — a one-shot `migrate` service that must
+exit cleanly before the API starts — so `/readyz` answers `{"ready": true}`
+rather than reporting a database with no schema in it.
+
+CI runs exactly these commands on a clean machine every push, and asserts on
+`/readyz` rather than on liveness, so the quickstart cannot silently rot into a
+stack that boots without being able to answer.
 
 <details>
 <summary><strong>Running the API without Docker</strong></summary>

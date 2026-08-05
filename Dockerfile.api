@@ -19,6 +19,12 @@ COPY src/ ./src/
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv pip install --system --no-deps .
 
+# Migrations ship in the image because applying them is a deploy step run from
+# it — see the `migrate` service in docker-compose.yml. Copied after the install
+# layers so editing a migration does not reinstall the dependency tree.
+COPY alembic.ini ./
+COPY alembic/ ./alembic/
+
 RUN useradd --create-home --uid 10001 tamra && chown -R tamra /app
 USER tamra
 

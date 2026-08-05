@@ -45,7 +45,9 @@ The promise fails two ways, and one check cannot catch both:
 ## Commands
 
 ```bash
-docker compose up -d --wait          # Postgres+pgvector on :5433, Redis on :6380
+docker compose up -d --build --wait  # Postgres+pgvector on :5433, Redis on :6380
+                                      # `migrate` applies the schema before the API starts;
+                                      # without --build you get whichever image you built last
 uv pip install -e ".[dev]"
 pytest                                # needs the database up
 ruff check . && ruff format --check .
@@ -78,6 +80,14 @@ Full detail in `.notes/WORKFLOW.md` (gitignored, local only).
 - **Alembic autogenerate does not emit `CREATE EXTENSION`.** The `vector`
   extension line in `alembic/versions/0001_*.py` is hand-written and a later
   regeneration will drop it.
+- **`docker compose up -d` does not rebuild.** A stale image serves old code
+  while the working tree looks current. The symptom was `/readyz` returning
+  `{"ready": true, "checks": {}}` — a response shape the source had not
+  contained for a day. Quickstart, CI, and the command above all pass `--build`.
+- **Nothing applies migrations unless something is told to.** The container path
+  had no `alembic upgrade head` in it at all, so `docker compose up --wait`
+  reported a healthy stack whose `/readyz` was 503 forever. The `migrate`
+  service owns this now, and CI asserts `"ready":true` rather than liveness.
 
 ## Current state
 
