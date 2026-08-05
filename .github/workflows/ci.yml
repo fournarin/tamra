@@ -72,10 +72,19 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Boot the stack
-        run: docker compose up -d --wait --wait-timeout 180
+        run: docker compose up -d --build --wait --wait-timeout 240
 
-      - name: Probe the API
+      - name: Probe liveness
         run: curl --fail --silent --show-error http://localhost:8000/healthz
+
+      # The quickstart promises a stack that can answer, not a process that has
+      # bound a port. /readyz is 503 until the migrations have been applied, so
+      # this is the step that proves the migrate service ran — and the one that
+      # would have caught a compose file that never applied a schema at all.
+      - name: Probe readiness
+        run: |
+          curl --fail --silent --show-error http://localhost:8000/readyz \
+            | tee /dev/stderr | grep -q '"ready":true'
 
       - name: Logs on failure
         if: failure()
