@@ -22,7 +22,8 @@ write, the design isn't ready.
 | [002](./002-data-model-and-ingestion.md) | Data model and ingestion | Accepted |
 | [003](./003-retrieval-and-grounding.md) | Retrieval and grounding | Accepted |
 | [004](./004-corpus-domain.md) | Corpus domain | Accepted |
-| [005](./005-thai-text-preprocessing.md) | Thai text preprocessing | Accepted |
+| [005](./005-thai-text-preprocessing.md) | Thai text preprocessing | Accepted, composite notation superseded by [006](./006-clause-composite-encoding.md) |
+| [006](./006-clause-composite-encoding.md) | Clause composite encoding | Accepted |
 
 002 and 003 were written as a pair. The schema is decided by what retrieval
 needs at query time, so designing them apart would have meant designing one of
@@ -39,3 +40,9 @@ the result is stored; 003 decided that ingest and query share one entry point.
 Neither decided how, and the answers are written into the index at ingest time —
 so they had to be settled before the first document was ingested rather than
 when retrieval was tuned.
+
+006 is the first record to supersede part of another, and it is worth reading
+005 first and in full: the decision 005 made was right and the notation it
+chose for that decision was unmeasured, which is a distinction the table above
+cannot show. 005 stays as written — the point of these files is the reasoning
+trail, and a trail that quietly loses its wrong turns is not one.
