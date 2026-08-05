@@ -30,6 +30,6 @@ node_modules/
 /data/uploads/
 /data/index/
 /models/
-
+/spark/
 # OS
 .DS_Store
