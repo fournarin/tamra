@@ -65,6 +65,10 @@ class Document(Base, UUIDPrimaryKey, Timestamps):
     # than updating them.
     parser_version: Mapped[str | None] = mapped_column(Text)
     embedding_profile: Mapped[str | None] = mapped_column(Text)
+    # The lexical half's equivalent of the two above. A PyThaiNLP upgrade
+    # retokenises without any change here, and this is what says which
+    # documents were built under the old segmenter — record 005.
+    segmenter_version: Mapped[str | None] = mapped_column(Text)
 
     uploaded_by: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL")
