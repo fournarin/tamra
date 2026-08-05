@@ -6,6 +6,7 @@ guard in :mod:`tamra.core.guard` (Phase 3) possible.
 """
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field
@@ -37,6 +38,13 @@ class Settings(BaseSettings):
     redis_url: str = Field(
         default="redis://localhost:6380/0",
         description="Redis DSN. Cache plus the arq job queue.",
+    )
+    # Gitignored, and created on first write: a fresh clone has no such
+    # directory, and failing the first upload on that would be a poor way to
+    # learn it.
+    storage_path: Path = Field(
+        default=Path("data/uploads"),
+        description="Root for uploaded originals and extracted-text artifacts.",
     )
 
 
