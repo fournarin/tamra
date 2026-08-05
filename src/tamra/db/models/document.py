@@ -27,10 +27,15 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from tamra.db.base import Base, CreatedAt, Timestamps, UUIDPrimaryKey, status_check
 
-# bge-m3 and the other multilingual defaults in record 001 emit 1024
-# dimensions. Changing this is a migration plus a full re-embed, which is why
-# the embedding profile is recorded per document.
-EMBEDDING_DIMENSIONS = 1024
+# The width of the default profile in record 009,
+# sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2. Verified from the
+# models' own configs rather than assumed: e5-small is 384, e5-base 768,
+# e5-large and bge-m3 1024. An earlier note here claimed the multilingual
+# defaults all emit 1024, which is true of two of them and false of the default.
+#
+# Changing this is a migration plus a full re-embed, which is why
+# documents.embedding_profile records what produced each row.
+EMBEDDING_DIMENSIONS = 384
 
 
 class DocumentStatus(enum.StrEnum):
@@ -149,7 +154,10 @@ class Chunk(Base, UUIDPrimaryKey, CreatedAt):
         ),
         Index("ix_chunks_document_id", "document_id"),
         Index("ix_chunks_parent_id", "parent_id"),
-        # Cosine, to match the normalised embeddings the default profile emits.
+        # Cosine. The provider normalises on the way in (record 009) — the
+        # model itself returns norms of 3.3 to 5.4, so this operator class is
+        # what keeps ranking correct, and vector_ip_ops would not be a free
+        # swap for speed.
         Index(
             "ix_chunks_embedding_hnsw",
             "embedding",
