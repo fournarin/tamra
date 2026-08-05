@@ -25,7 +25,8 @@ write, the design isn't ready.
 | [005](./005-thai-text-preprocessing.md) | Thai text preprocessing | Accepted, composite notation superseded by [006](./006-clause-composite-encoding.md) |
 | [006](./006-clause-composite-encoding.md) | Clause composite encoding | Accepted |
 | [007](./007-parsing-and-the-text-artifact.md) | Parsing and the text artifact | Accepted |
-| [008](./008-chunking.md) | Chunking | Accepted |
+| [008](./008-chunking.md) | Chunking | Accepted, child budget superseded by [009](./009-embedding-profile.md) |
+| [009](./009-embedding-profile.md) | Embedding profile and the vector write path | Accepted |
 
 002 and 003 were written as a pair. The schema is decided by what retrieval
 needs at query time, so designing them apart would have meant designing one of
@@ -48,3 +49,8 @@ when retrieval was tuned.
 chose for that decision was unmeasured, which is a distinction the table above
 cannot show. 005 stays as written — the point of these files is the reasoning
 trail, and a trail that quietly loses its wrong turns is not one.
+
+009 does the same to a number in 002 and 008, and for a reason 008 supplied
+itself: it established that the chunk budget is whatever the embedding model
+counts, while still carrying a constant written before any model was chosen.
+Naming the model made the constant wrong. Neither earlier record was edited.
