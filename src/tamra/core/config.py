@@ -42,6 +42,13 @@ class Settings(BaseSettings):
     # Gitignored, and created on first write: a fresh clone has no such
     # directory, and failing the first upload on that would be a poor way to
     # learn it.
+    # Record 009. 384 dimensions, 0.22 GB, ONNX on CPU. The quality profile
+    # (intfloat/multilingual-e5-large, 1024) is a migration and a full re-embed
+    # away, not a configuration change, because the column width is DDL.
+    embedding_model: str = Field(
+        default="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        description="Embedding profile. Changing the width requires a migration.",
+    )
     storage_path: Path = Field(
         default=Path("data/uploads"),
         description="Root for uploaded originals and extracted-text artifacts.",

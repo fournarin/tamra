@@ -26,6 +26,10 @@ dependencies = [
     # on. Design record 007.
     "pypdf>=6.0",
     "pdfplumber>=0.11",
+    # Quantised ONNX on CPU: 135 MB installed against roughly 900 MB for
+    # sentence-transformers and torch, spent before any weights are fetched.
+    # Design record 009.
+    "fastembed>=0.8",
 ]
 
 [project.optional-dependencies]
@@ -93,7 +97,7 @@ concurrency = ["thread", "greenlet"]
 [[tool.mypy.overrides]]
 # PyThaiNLP ships no type information. tamra.text is typed at its own boundary,
 # so the untyped surface stops at one module instead of spreading to callers.
-module = ["pythainlp.*"]
+module = ["pythainlp.*", "fastembed.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
