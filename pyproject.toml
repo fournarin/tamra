@@ -21,6 +21,11 @@ dependencies = [
     # no model download on the path record 001 gives a reviewer five minutes to
     # walk. Design record 005.
     "pythainlp>=5.3",
+    # pypdf reads most of a regulation cheaply; pdfplumber is slower and
+    # better at positioned text, and runs only on pages pypdf finds nothing
+    # on. Design record 007.
+    "pypdf>=6.0",
+    "pdfplumber>=0.11",
 ]
 
 [project.optional-dependencies]
@@ -31,6 +36,10 @@ dev = [
     "httpx>=0.27",
     "ruff>=0.8",
     "mypy>=1.13",
+    # Builds the fixture PDFs in-process. A checked-in binary would be a
+    # blob nobody can review in a diff, and every corpus file needs a
+    # provenance line in SOURCES.md.
+    "reportlab>=4.2",
 ]
 
 [build-system]
