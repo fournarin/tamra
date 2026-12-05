@@ -61,6 +61,11 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+# The web app ships inside the package so the API image, which copies src/
+# alone, serves it without a second build stage (record 015).
+"tamra.web" = ["static/*"]
+
 [tool.ruff]
 line-length = 100
 # A non-editable install (CI's) leaves a copy of src/ under build/, where the
@@ -89,6 +94,7 @@ known-first-party = ["tamra"]
 # fragments to satisfy the limit makes the table harder to read in the source
 # than in the output.
 "src/tamra/eval/__main__.py" = ["E501"]
+"scripts/readme-results.py" = ["E501"]
 # Thai digits and full-width punctuation in test strings are the inputs under
 # test (record 005's digit folding, Gate 2's marker parsing), not typos.
 "tests/**" = ["RUF001", "RUF002", "RUF003"]
