@@ -27,6 +27,13 @@ write, the design isn't ready.
 | [007](./007-parsing-and-the-text-artifact.md) | Parsing and the text artifact | Accepted |
 | [008](./008-chunking.md) | Chunking | Accepted, child budget superseded by [009](./009-embedding-profile.md) |
 | [009](./009-embedding-profile.md) | Embedding profile and the vector write path | Accepted |
+| [010](./010-synthetic-corpus.md) | The v1 corpus is synthetic | Accepted |
+| [011](./011-ingestion-worker-and-document-api.md) | The ingestion worker and the document API | Accepted |
+| [012](./012-hybrid-retrieval-and-gate-1.md) | Hybrid retrieval and the Gate 1 score | Accepted |
+| [013](./013-grounded-generation-and-gate-2.md) | Grounded generation and Gate 2 | Accepted |
+| [014](./014-chat-and-authentication.md) | Chat sessions and authentication | Accepted |
+| [015](./015-web-app.md) | The web app has no build step | Accepted |
+| [016](./016-evaluation-harness.md) | The evaluation harness | Accepted |
 
 002 and 003 were written as a pair. The schema is decided by what retrieval
 needs at query time, so designing them apart would have meant designing one of
@@ -54,3 +61,12 @@ trail, and a trail that quietly loses its wrong turns is not one.
 itself: it established that the chunk budget is whatever the embedding model
 counts, while still carrying a constant written before any model was chosen.
 Naming the model made the constant wrong. Neither earlier record was edited.
+
+010–016 were written together, before the code that completes Phase 1, and
+read best in order. 012 is the one to read if only one: record 003 said the
+relevance floor is "a threshold on score", and with the reranker off the only
+score left after fusion is a reciprocal-rank score that cannot tell an
+answerable question from an unanswerable one. 012 says which score the floor
+reads instead and why. 013 reconciles streaming with the promise that an
+uncited answer is never shown. 014 departs from the issue it implements — no
+JWT, no argon2 — and says why writing the record changed the answer.
