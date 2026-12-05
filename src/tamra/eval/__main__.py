@@ -210,7 +210,7 @@ async def run_full(
                     generator=generator,
                     settings=settings,
                 )
-        except GeneratorError as exc:
+        except (GeneratorError, sa.exc.OperationalError) as exc:
             # Counted, never scored as an abstention: it says nothing about evidence.
             rows.append(
                 {
@@ -372,7 +372,9 @@ def summarise(out: Path) -> str:
 async def main_async(args: argparse.Namespace) -> None:
     settings = get_settings()
     url = provision(settings.database_url, args.database)
-    engine = create_async_engine(url)
+    # Pre-ping: a generation takes tens of seconds, and Docker Desktop's port
+    # forwarding drops idle connections; a stale pooled one ended the first run.
+    engine = create_async_engine(url, pool_pre_ping=True)
     provider = FastEmbedProvider(
         model=settings.embedding_model, cache_dir=str(settings.model_cache_dir)
     )
