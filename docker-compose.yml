@@ -68,9 +68,17 @@ services:
       context: .
       dockerfile: Dockerfile.api
     image: tamra-api
-    environment:
+    environment: &app-env
       TAMRA_DATABASE_URL: postgresql+psycopg://tamra:tamra@postgres:5432/tamra
       TAMRA_REDIS_URL: redis://redis:6379/0
+      TAMRA_MODEL_CACHE_DIR: /app/models
+      TAMRA_STORAGE_PATH: /app/data/uploads
+    # Uploads and model weights are shared with the worker: the API stores an
+    # upload and embeds queries, the worker reads the upload and embeds chunks,
+    # and both must see the same files and the same weights.
+    volumes: &app-volumes
+      - uploads:/app/data/uploads
+      - models:/app/models
     ports:
       - "8000:8000"
     depends_on:
@@ -90,6 +98,25 @@ services:
       timeout: 3s
       retries: 5
 
+  # Ingestion runs here, not in the API process — record 011. Built from the
+  # same Dockerfile, untagged for the reason given on `migrate`.
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    command: ["arq", "tamra.worker.WorkerSettings"]
+    environment: *app-env
+    volumes: *app-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
 volumes:
   pgdata:
   redisdata:
+  uploads:
+  models:

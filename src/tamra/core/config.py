@@ -56,6 +56,14 @@ class Settings(BaseSettings):
         default=Path("models"),
         description="Download cache for embedding model weights.",
     )
+    max_upload_bytes: int = Field(
+        default=20 * 1024 * 1024,
+        description="Uploads larger than this are refused before the body is read (record 011).",
+    )
+    sse_poll_seconds: float = Field(
+        default=0.5,
+        description="How often a job-progress stream re-reads the job row (record 011).",
+    )
     storage_path: Path = Field(
         default=Path("data/uploads"),
         description="Root for uploaded originals and extracted-text artifacts.",
