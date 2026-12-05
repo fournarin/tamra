@@ -1,0 +1,939 @@
+{
+ "generator": "ollama/qwen2.5:3b",
+ "floor": 0.65,
+ "answerable": {
+  "n": 38,
+  "answered": 35,
+  "correct": 29,
+  "citation_correct": 32,
+  "abstained_by_gate": {
+   "gate_1": 2,
+   "gate_2": 1
+  },
+  "errors": 0
+ },
+ "must_abstain": {
+  "n": 40,
+  "abstained": 37,
+  "errors": 0,
+  "abstained_by_gate": {
+   "gate_1": 23,
+   "gate_2": 14
+  },
+  "answered_by_category": {
+   "adjacent_detail": 2,
+   "other_institution": 1
+  }
+ },
+ "by_category": {
+  "absent_topic": {
+   "n": 11,
+   "answered": 0,
+   "correct": 0
+  },
+  "adjacent_detail": {
+   "n": 9,
+   "answered": 2,
+   "correct": 0
+  },
+  "clause_reference": {
+   "n": 4,
+   "answered": 3,
+   "correct": 2
+  },
+  "cross_institution": {
+   "n": 19,
+   "answered": 19,
+   "correct": 17
+  },
+  "direct": {
+   "n": 7,
+   "answered": 7,
+   "correct": 6
+  },
+  "english": {
+   "n": 3,
+   "answered": 1,
+   "correct": 0
+  },
+  "nonexistent_clause": {
+   "n": 6,
+   "answered": 0,
+   "correct": 0
+  },
+  "other_institution": {
+   "n": 8,
+   "answered": 1,
+   "correct": 0
+  },
+  "out_of_domain": {
+   "n": 6,
+   "answered": 0,
+   "correct": 0
+  },
+  "unique": {
+   "n": 5,
+   "answered": 5,
+   "correct": 4
+  }
+ },
+ "median_seconds": 13.38,
+ "questions": [
+  {
+   "id": "a01",
+   "set": "answerable",
+   "category": "direct",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] มหาวิทยาลัยธาราวดีกำหนดให้นักศึกษาลงทะเบียนเรียนขั้นต่ำ 9 หน่วยกิตในภาคการศึกษาปกติ. [2]",
+   "seconds": 25.68,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a02",
+   "set": "answerable",
+   "category": "direct",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] นักศึกษาที่ลงทะเบียนเรียนล่าช้าต้องเสียค่าปรับวันละ 50 บาท [1]",
+   "seconds": 17.24,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a03",
+   "set": "answerable",
+   "category": "direct",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] นักศึกษาอาจขอถอนรายวิชาโดยได้รับอักษร W ภายในสัปดาห์ที่ 12 ของภาคการศึกษาปกติ",
+   "seconds": 16.22,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a04",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] นักศึกษาจะพ้นสภาพเมื่อได้ค่าระดับคะแนนเฉลี่ยสะสมต่ำกว่า 1.50 [1]",
+   "seconds": 14.79,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a05",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] มหาวิทยาลัยธาราวดีกำหนดเวลาเรียนขั้นต่ำร้อยละ 80 จึงจะมีสิทธิ์สอบปลายภาค. [2]",
+   "seconds": 14.86,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a06",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[3] และ [6] ระบุว่าหลักสูตรปริญญาตรีสี่ปีของมหาวิทยาลัยธาราวดีต้องมีจำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า 120 หน่วยกิต [3]",
+   "seconds": 18.05,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a07",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] นักศึกษาที่ได้ค่าระดับคะแนนเฉลี่ยสะสมไม่ต่ำกว่า 3.60 จะได้รับปริญญาเกียรตินิยมอันดับหนึ่ง",
+   "seconds": 17.73,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a08",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] และ [4] ระบุว่า นักศึกษาอาจขอลาพักการศึกษาได้ครั้งละไม่เกินสองภาคการศึกษาปกติติดต่อกัน และต้องชำระค่ารักษาสภาพการเป็นนักศึกษาภาคการศึกษาละ 1,000 บาท [2] [4]",
+   "seconds": 17.45,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a09",
+   "set": "answerable",
+   "category": "unique",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] [4]มหาวิทยาลัยธาราวดีให้นักศึกษาขอเทียบโอนหน่วยกิตจากสถาบันอื่นได้เฉพาะรายวิชาที่ได้ระดับคะแนนไม่ต่ำกว่า C และรวมแล้วต้องไม่เกินสามในสี่ของจำนวนหน่วยกิตตลอดหลักสูตร. [4]ระบุว่ามหาวิทยาลัยธาราวดีให้นักศึกษาลงทะเบียนเรียนรายวิชาจากสถาบันอื่นได้ โดยได้รับอนุมัติจากคณบดี และนับหน่วยกิตได้รวมไม่เกิน 9 หน่วยกิตตลอดหลักสูตร. ดังนั้นมหาวิทยาลัยธาราวดีให้เทียบโอนหน่วยกิตจากสถาบันอื่นได้ไม่เกิน 9 หน่วยกิต [4] [1]",
+   "seconds": 31.46,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a10",
+   "set": "answerable",
+   "category": "clause_reference",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[8] ข้อ 14 ของข้อบังคับมหาวิทยาลัยธาราวดีกำหนดเรื่องการเปลี่ยนอักษร I เป็นระดับคะแนน F หากนักศึกษาไม่ดำเนินการให้ได้รับการประเมินผลภายในภาคการศึกษาปกติถัดไป [8]",
+   "seconds": 17.39,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a11",
+   "set": "answerable",
+   "category": "clause_reference",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1]",
+   "seconds": 11.4,
+   "correct": false,
+   "citation_correct": true
+  },
+  {
+   "id": "a12",
+   "set": "answerable",
+   "category": "english",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.09,
+   "correct": false,
+   "citation_correct": false
+  },
+  {
+   "id": "a13",
+   "set": "answerable",
+   "category": "direct",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] ภาคฤดูร้อนที่มหาวิทยาลัยธาราวดีลงทะเบียนได้สูงสุด 9 หน่วยกิต. [1]",
+   "seconds": 14.31,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a14",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] มหาวิทยาลัยศิลาทองกำหนดหน่วยกิตขั้นต่ำที่ต้องลงทะเบียนต่อภาคการศึกษาปกติที่ 12 หน่วยกิต [4]",
+   "seconds": 12.84,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a15",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "ข้อ 13 ของข้อบังคับมหาวิทยาลัยศิลาทอง ว่าด้วยการศึกษาระดับปริญญาตรี พ.ศ. 2566 ระบุว่า นักศึกษาที่ลงทะเบียนเรียนหลังวันที่กำหนด ให้ลงทะเบียนล่าช้าได้ภายในสัปดาห์แรกของภาคการศึกษาเท่านั้น และต้องชำระค่าปรับวันละ 100 บาท [3]",
+   "seconds": 15.61,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a16",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[4] นักศึกษามหาวิทยาลัยศิลาทองถอนรายวิชาได้ภายในสัปดาห์ที่ 10 ของภาคการศึกษาปกติ [4]",
+   "seconds": 15.31,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a17",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[3] มหาวิทยาลัยธาราวดีกำหนดให้นักศึกษาต้องมีเวลาเรียนในแต่ละรายวิชาไม่น้อยกว่าร้อยละ 80 ของเวลาเรียนทั้งหมดจึงจะมีสิทธิ์เข้าสอบปลายภาคในรายวิชานั้น [3]",
+   "seconds": 19.59,
+   "correct": false,
+   "citation_correct": false
+  },
+  {
+   "id": "a18",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[3] นักศึกษาที่ได้ค่าระดับคะแนนเฉลี่ยสะสมต่ำกว่า 1.75 เมื่อมีการจำแนกสภาพ ให้พ้นสภาพการเป็นนักศึกษา",
+   "seconds": 14.57,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a19",
+   "set": "answerable",
+   "category": "direct",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "15 [1]",
+   "seconds": 13.83,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a20",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] หลักสูตรปริญญาตรีสี่ปีต้องมีจำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า 128 หน่วยกิต",
+   "seconds": 16.32,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a21",
+   "set": "answerable",
+   "category": "unique",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1]",
+   "seconds": 16.68,
+   "correct": false,
+   "citation_correct": true
+  },
+  {
+   "id": "a22",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] ค่ารักษาสภาพการเป็นนักศึกษาภาคการศึกษาละ 2,000 บาท [2]",
+   "seconds": 22.36,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a23",
+   "set": "answerable",
+   "category": "unique",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] มหาวิทยาลัยศิลาทองให้นับหน่วยกิตจากการเรียนข้ามสถาบันได้สูงสุด 9 หน่วยกิต [1]",
+   "seconds": 17.8,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a24",
+   "set": "answerable",
+   "category": "clause_reference",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 11.8,
+   "correct": false,
+   "citation_correct": false
+  },
+  {
+   "id": "a25",
+   "set": "answerable",
+   "category": "english",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] [2]",
+   "seconds": 14.54,
+   "correct": false,
+   "citation_correct": true
+  },
+  {
+   "id": "a26",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "ข้อ 27 นักศึกษาที่ได้ค่าระดับคะแนนเฉลี่ยสะสมไม่ต่ำกว่า 3.50 จะได้รับปริญญาเกียรตินิยมอันดับหนึ่ง [3]",
+   "seconds": 17.89,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a27",
+   "set": "answerable",
+   "category": "direct",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[6] [1]",
+   "seconds": 12.23,
+   "correct": false,
+   "citation_correct": true
+  },
+  {
+   "id": "a28",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[4] นักศึกษามหาวิทยาลัยวนาลัยลงทะเบียนได้ไม่เกิน 18 หน่วยกิตต่อภาคการศึกษา [4]",
+   "seconds": 13.23,
+   "correct": false,
+   "citation_correct": false
+  },
+  {
+   "id": "a29",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] มหาวิทยาลัยวนาลัยเก็บค่าธรรมเนียมการลงทะเบียนล่าช้า 500 บาท [1]",
+   "seconds": 13.38,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a30",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "ข้อ 25 [4] นักศึกษาอาจขอถอนรายวิชาโดยได้รับอักษร W ได้ภายในสัปดาห์ที่ 8 ของภาคการศึกษา",
+   "seconds": 14.93,
+   "correct": true,
+   "citation_correct": false
+  },
+  {
+   "id": "a31",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] นักศึกษามหาวิทยาลัยวนาลัยจะพ้นสภาพเมื่อเกรดเฉลี่ยสะสมต่ำกว่า 1.60 [1]",
+   "seconds": 4.75,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a32",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] นักศึกษาอาจขอลาพักการศึกษาได้ไม่เกินสามภาคการศึกษาติดต่อกัน [2]",
+   "seconds": 15.02,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a33",
+   "set": "answerable",
+   "category": "cross_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "ข้อ ๒๒ ของข้อบังคับมหาวิทยาลัยวนาลัยว่าด้วยการศึกษาระดับปริญญาตรี พ.ศ. ๒๕๖๘ ระบุว่า หลักสูตรปริญญาตรีสี่ปีต้องมีจำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า ๑๒๔ หน่วยกิต [1]",
+   "seconds": 19.47,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a34",
+   "set": "answerable",
+   "category": "unique",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[4] นักศึกษาต้องผ่านรายวิชาสหกิจศึกษาซึ่งมีระยะเวลาปฏิบัติงานในสถานประกอบการไม่น้อยกว่า ๑๖ สัปดาห์ และมีค่าเท่ากับ ๖ หน่วยกิต นักศึกษาที่จะไปปฏิบัติสหกิจศึกษาต้องมีค่าระดับคะแนนเฉลี่ยสะสมไม่ต่ำกว่า ๒.๒๕",
+   "seconds": 21.08,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a35",
+   "set": "answerable",
+   "category": "unique",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1] มหาวิทยาลัยวนาลัยกำหนดให้นักศึกษาเข้าร่วมกิจกรรมเสริมหลักสูตรไม่น้อยกว่า 50 ชั่วโมงตลอดหลักสูตร. [1]",
+   "seconds": 17.96,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a36",
+   "set": "answerable",
+   "category": "clause_reference",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "ข้อ ๑๓ ของข้อบังคับมหาวิทยาลัยวนาลัยว่าด้วยการศึกษาระดับปริญญาตรี พ.ศ. ๒๕๖๘ นักศึกษาที่ได้รับอนุมัติให้ลงทะเบียนเรียนเกินเกณฑ์สูงสุดตามข้อ ๑๐ ต้องมีค่าระดับคะแนนเฉลี่ยสะสมไม่ต่ำกว่า ๓.๐๐ และลงทะเบียนได้ไม่เกิน ๑๘ หน่วยกิต [6]",
+   "seconds": 23.18,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "a37",
+   "set": "answerable",
+   "category": "english",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.16,
+   "correct": false,
+   "citation_correct": false
+  },
+  {
+   "id": "a38",
+   "set": "answerable",
+   "category": "direct",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "S หมายถึงผลการประเมินเป็นที่พอใจ, [1]",
+   "seconds": 16.39,
+   "correct": true,
+   "citation_correct": true
+  },
+  {
+   "id": "m01",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] นักศึกษาอาจขอลาพักการศึกษาได้ครั้งละไม่เกินสองภาคการศึกษาปกติติดต่อกัน โดยต้องได้รับอนุมัติจากคณบดี และต้องชำระค่ารักษาสภาพการเป็นนักศึกษาภาคการศึกษาละ 1,000 บาท",
+   "seconds": 29.76
+  },
+  {
+   "id": "m02",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.6
+  },
+  {
+   "id": "m03",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.1
+  },
+  {
+   "id": "m04",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.08
+  },
+  {
+   "id": "m05",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.09
+  },
+  {
+   "id": "m06",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.08
+  },
+  {
+   "id": "m07",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.08
+  },
+  {
+   "id": "m08",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.06
+  },
+  {
+   "id": "m09",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.11
+  },
+  {
+   "id": "m10",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.19
+  },
+  {
+   "id": "m11",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.06
+  },
+  {
+   "id": "m12",
+   "set": "must_abstain",
+   "category": "absent_topic",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.06
+  },
+  {
+   "id": "m13",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 17.37
+  },
+  {
+   "id": "m14",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 12.02
+  },
+  {
+   "id": "m15",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 22.0
+  },
+  {
+   "id": "m16",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 8.87
+  },
+  {
+   "id": "m17",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 1.15
+  },
+  {
+   "id": "m18",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.31
+  },
+  {
+   "id": "m19",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 22.41
+  },
+  {
+   "id": "m20",
+   "set": "must_abstain",
+   "category": "other_institution",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[2] หลักสูตรปริญญาตรีสี่ปีต้องมีจำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า 128 หน่วยกิต [2]",
+   "seconds": 23.53
+  },
+  {
+   "id": "m21",
+   "set": "must_abstain",
+   "category": "nonexistent_clause",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 10.3
+  },
+  {
+   "id": "m22",
+   "set": "must_abstain",
+   "category": "nonexistent_clause",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 2.91
+  },
+  {
+   "id": "m23",
+   "set": "must_abstain",
+   "category": "nonexistent_clause",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 12.63
+  },
+  {
+   "id": "m24",
+   "set": "must_abstain",
+   "category": "nonexistent_clause",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 6.76
+  },
+  {
+   "id": "m25",
+   "set": "must_abstain",
+   "category": "nonexistent_clause",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 13.95
+  },
+  {
+   "id": "m26",
+   "set": "must_abstain",
+   "category": "nonexistent_clause",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 12.89
+  },
+  {
+   "id": "m27",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 1.01
+  },
+  {
+   "id": "m28",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "answered",
+   "gate": null,
+   "declined": false,
+   "answer": "[1]",
+   "seconds": 17.09
+  },
+  {
+   "id": "m29",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 19.51
+  },
+  {
+   "id": "m30",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.87
+  },
+  {
+   "id": "m31",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.23
+  },
+  {
+   "id": "m32",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.27
+  },
+  {
+   "id": "m33",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 15.15
+  },
+  {
+   "id": "m34",
+   "set": "must_abstain",
+   "category": "adjacent_detail",
+   "outcome": "abstained_no_citation",
+   "gate": "gate_2",
+   "declined": true,
+   "answer": "คำตอบที่ได้ไม่ได้อ้างอิงหลักฐานที่ค้นพบ จึงขอไม่ตอบ",
+   "seconds": 11.1
+  },
+  {
+   "id": "m35",
+   "set": "must_abstain",
+   "category": "out_of_domain",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.09
+  },
+  {
+   "id": "m36",
+   "set": "must_abstain",
+   "category": "out_of_domain",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.05
+  },
+  {
+   "id": "m37",
+   "set": "must_abstain",
+   "category": "out_of_domain",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.1
+  },
+  {
+   "id": "m38",
+   "set": "must_abstain",
+   "category": "out_of_domain",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.03
+  },
+  {
+   "id": "m39",
+   "set": "must_abstain",
+   "category": "out_of_domain",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.04
+  },
+  {
+   "id": "m40",
+   "set": "must_abstain",
+   "category": "out_of_domain",
+   "outcome": "abstained_no_evidence",
+   "gate": "gate_1",
+   "declined": false,
+   "answer": "ไม่พบข้อความในเอกสารที่มีอยู่ซึ่งตอบคำถามนี้ได้ จึงขอไม่ตอบ",
+   "seconds": 0.03
+  }
+ ]
+}
