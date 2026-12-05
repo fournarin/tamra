@@ -1,0 +1,670 @@
+{
+ "run": {
+  "date": "2026-12-05",
+  "python": "3.13.13",
+  "embedding_profile": "paraphrase-multilingual-MiniLM-L12-v2/384/fastembed-0.9.1",
+  "lexical_mode": "or",
+  "rrf_k": 60
+ },
+ "corpus": {
+  "documents": 3,
+  "children": 84
+ },
+ "sets": {
+  "answerable": 38,
+  "must_abstain": 40
+ },
+ "retrieval": {
+  "hit@1": 0.39473684210526316,
+  "hit@5": 0.868421052631579,
+  "hit@20": 1.0,
+  "mrr@20": 0.5968890028100554,
+  "gate_1_at_configured_floor": {
+   "floor": 0.65,
+   "answerable_pass": 0.9473684210526315,
+   "must_abstain_block": 0.575
+  },
+  "floor_sweep": [
+   {
+    "floor": 0.3,
+    "answerable_pass": 1.0,
+    "must_abstain_block": 0.125,
+    "balanced": 0.5625
+   },
+   {
+    "floor": 0.325,
+    "answerable_pass": 1.0,
+    "must_abstain_block": 0.125,
+    "balanced": 0.5625
+   },
+   {
+    "floor": 0.35,
+    "answerable_pass": 1.0,
+    "must_abstain_block": 0.125,
+    "balanced": 0.5625
+   },
+   {
+    "floor": 0.375,
+    "answerable_pass": 1.0,
+    "must_abstain_block": 0.15,
+    "balanced": 0.575
+   },
+   {
+    "floor": 0.4,
+    "answerable_pass": 1.0,
+    "must_abstain_block": 0.175,
+    "balanced": 0.5875
+   },
+   {
+    "floor": 0.425,
+    "answerable_pass": 1.0,
+    "must_abstain_block": 0.175,
+    "balanced": 0.5875
+   },
+   {
+    "floor": 0.45,
+    "answerable_pass": 0.9736842105263158,
+    "must_abstain_block": 0.175,
+    "balanced": 0.5743421052631579
+   },
+   {
+    "floor": 0.475,
+    "answerable_pass": 0.9736842105263158,
+    "must_abstain_block": 0.175,
+    "balanced": 0.5743421052631579
+   },
+   {
+    "floor": 0.5,
+    "answerable_pass": 0.9736842105263158,
+    "must_abstain_block": 0.225,
+    "balanced": 0.5993421052631579
+   },
+   {
+    "floor": 0.525,
+    "answerable_pass": 0.9736842105263158,
+    "must_abstain_block": 0.275,
+    "balanced": 0.6243421052631579
+   },
+   {
+    "floor": 0.55,
+    "answerable_pass": 0.9473684210526315,
+    "must_abstain_block": 0.35,
+    "balanced": 0.6486842105263158
+   },
+   {
+    "floor": 0.575,
+    "answerable_pass": 0.9473684210526315,
+    "must_abstain_block": 0.35,
+    "balanced": 0.6486842105263158
+   },
+   {
+    "floor": 0.6,
+    "answerable_pass": 0.9473684210526315,
+    "must_abstain_block": 0.45,
+    "balanced": 0.6986842105263158
+   },
+   {
+    "floor": 0.625,
+    "answerable_pass": 0.9473684210526315,
+    "must_abstain_block": 0.5,
+    "balanced": 0.7236842105263157
+   },
+   {
+    "floor": 0.65,
+    "answerable_pass": 0.9473684210526315,
+    "must_abstain_block": 0.575,
+    "balanced": 0.7611842105263158
+   },
+   {
+    "floor": 0.675,
+    "answerable_pass": 0.8157894736842105,
+    "must_abstain_block": 0.675,
+    "balanced": 0.7453947368421052
+   },
+   {
+    "floor": 0.7,
+    "answerable_pass": 0.7105263157894737,
+    "must_abstain_block": 0.7,
+    "balanced": 0.7052631578947368
+   },
+   {
+    "floor": 0.725,
+    "answerable_pass": 0.6842105263157895,
+    "must_abstain_block": 0.775,
+    "balanced": 0.7296052631578948
+   },
+   {
+    "floor": 0.75,
+    "answerable_pass": 0.5263157894736842,
+    "must_abstain_block": 0.875,
+    "balanced": 0.700657894736842
+   },
+   {
+    "floor": 0.775,
+    "answerable_pass": 0.3684210526315789,
+    "must_abstain_block": 0.9,
+    "balanced": 0.6342105263157894
+   },
+   {
+    "floor": 0.8,
+    "answerable_pass": 0.21052631578947367,
+    "must_abstain_block": 0.975,
+    "balanced": 0.5927631578947368
+   }
+  ],
+  "chosen_floor": {
+   "floor": 0.65,
+   "balanced": 0.7611842105263158,
+   "answerable_pass": 0.9473684210526315,
+   "must_abstain_block": 0.575
+  },
+  "questions": [
+   {
+    "id": "a01",
+    "set": "answerable",
+    "category": "direct",
+    "best_cosine": 0.8119715210207876,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a02",
+    "set": "answerable",
+    "category": "direct",
+    "best_cosine": 0.7892769088694701,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a03",
+    "set": "answerable",
+    "category": "direct",
+    "best_cosine": 0.8174270635076486,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a04",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.8642925281611842,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a05",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7849302887916565,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a06",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.8276877649929457,
+    "first_relevant_rank": 3
+   },
+   {
+    "id": "a07",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7815125817511258,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a08",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7759934895036668,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a09",
+    "set": "answerable",
+    "category": "unique",
+    "best_cosine": 0.6597656208206901,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a10",
+    "set": "answerable",
+    "category": "clause_reference",
+    "best_cosine": 0.7405402373623617,
+    "first_relevant_rank": 8
+   },
+   {
+    "id": "a11",
+    "set": "answerable",
+    "category": "clause_reference",
+    "best_cosine": 0.8578324998717025,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a12",
+    "set": "answerable",
+    "category": "english",
+    "best_cosine": 0.527714506617621,
+    "first_relevant_rank": 5
+   },
+   {
+    "id": "a13",
+    "set": "answerable",
+    "category": "direct",
+    "best_cosine": 0.717444121837616,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a14",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7333680609872363,
+    "first_relevant_rank": 4
+   },
+   {
+    "id": "a15",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.6842926144599915,
+    "first_relevant_rank": 3
+   },
+   {
+    "id": "a16",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.769564174698716,
+    "first_relevant_rank": 4
+   },
+   {
+    "id": "a17",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7368415594100952,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a18",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7720612287521362,
+    "first_relevant_rank": 3
+   },
+   {
+    "id": "a19",
+    "set": "answerable",
+    "category": "direct",
+    "best_cosine": 0.6885907649993896,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a20",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.752161979675293,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a21",
+    "set": "answerable",
+    "category": "unique",
+    "best_cosine": 0.7997221946716309,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a22",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.6765436722908227,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a23",
+    "set": "answerable",
+    "category": "unique",
+    "best_cosine": 0.6620868444442749,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a24",
+    "set": "answerable",
+    "category": "clause_reference",
+    "best_cosine": 0.7635821700096185,
+    "first_relevant_rank": 14
+   },
+   {
+    "id": "a25",
+    "set": "answerable",
+    "category": "english",
+    "best_cosine": 0.6516001224517822,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a26",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.6977063029320929,
+    "first_relevant_rank": 3
+   },
+   {
+    "id": "a27",
+    "set": "answerable",
+    "category": "direct",
+    "best_cosine": 0.6702906093087977,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a28",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.8001759290747625,
+    "first_relevant_rank": 11
+   },
+   {
+    "id": "a29",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7435524685249472,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a30",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.789656353613357,
+    "first_relevant_rank": 3
+   },
+   {
+    "id": "a31",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.8445075750350952,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a32",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.7307264048294083,
+    "first_relevant_rank": 2
+   },
+   {
+    "id": "a33",
+    "set": "answerable",
+    "category": "cross_institution",
+    "best_cosine": 0.8433271897830725,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a34",
+    "set": "answerable",
+    "category": "unique",
+    "best_cosine": 0.7508474812164155,
+    "first_relevant_rank": 4
+   },
+   {
+    "id": "a35",
+    "set": "answerable",
+    "category": "unique",
+    "best_cosine": 0.7434766514145333,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "a36",
+    "set": "answerable",
+    "category": "clause_reference",
+    "best_cosine": 0.7740146152381487,
+    "first_relevant_rank": 6
+   },
+   {
+    "id": "a37",
+    "set": "answerable",
+    "category": "english",
+    "best_cosine": 0.4261936545372009,
+    "first_relevant_rank": 9
+   },
+   {
+    "id": "a38",
+    "set": "answerable",
+    "category": "direct",
+    "best_cosine": 0.6560459938021913,
+    "first_relevant_rank": 1
+   },
+   {
+    "id": "m01",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.6785274946250768
+   },
+   {
+    "id": "m02",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.5811506509780884
+   },
+   {
+    "id": "m03",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.6377059411318884
+   },
+   {
+    "id": "m04",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.5779605084049856
+   },
+   {
+    "id": "m05",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.49054048927249005
+   },
+   {
+    "id": "m06",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.5482493042945862
+   },
+   {
+    "id": "m07",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.37976711988449097
+   },
+   {
+    "id": "m08",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.5392890619384134
+   },
+   {
+    "id": "m09",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.5437725348404808
+   },
+   {
+    "id": "m10",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.5868834749599129
+   },
+   {
+    "id": "m11",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.5175675307979446
+   },
+   {
+    "id": "m12",
+    "set": "must_abstain",
+    "category": "absent_topic",
+    "best_cosine": 0.49483323097229004
+   },
+   {
+    "id": "m13",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.7859521146402396
+   },
+   {
+    "id": "m14",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.7501244768537428
+   },
+   {
+    "id": "m15",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.7188672423362732
+   },
+   {
+    "id": "m16",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.7921114923920815
+   },
+   {
+    "id": "m17",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.5754025749982173
+   },
+   {
+    "id": "m18",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.6363196156215438
+   },
+   {
+    "id": "m19",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.651366114616394
+   },
+   {
+    "id": "m20",
+    "set": "must_abstain",
+    "category": "other_institution",
+    "best_cosine": 0.8269677655081609
+   },
+   {
+    "id": "m21",
+    "set": "must_abstain",
+    "category": "nonexistent_clause",
+    "best_cosine": 0.7278477873983689
+   },
+   {
+    "id": "m22",
+    "set": "must_abstain",
+    "category": "nonexistent_clause",
+    "best_cosine": 0.7890713340597564
+   },
+   {
+    "id": "m23",
+    "set": "must_abstain",
+    "category": "nonexistent_clause",
+    "best_cosine": 0.7024606884992546
+   },
+   {
+    "id": "m24",
+    "set": "must_abstain",
+    "category": "nonexistent_clause",
+    "best_cosine": 0.7314893007278442
+   },
+   {
+    "id": "m25",
+    "set": "must_abstain",
+    "category": "nonexistent_clause",
+    "best_cosine": 0.7482065408352949
+   },
+   {
+    "id": "m26",
+    "set": "must_abstain",
+    "category": "nonexistent_clause",
+    "best_cosine": 0.7495293170494368
+   },
+   {
+    "id": "m27",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.5100506240099305
+   },
+   {
+    "id": "m28",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.7108046028257792
+   },
+   {
+    "id": "m29",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.6587414341789914
+   },
+   {
+    "id": "m30",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.6325854440084364
+   },
+   {
+    "id": "m31",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.608832496667877
+   },
+   {
+    "id": "m32",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.609084183789866
+   },
+   {
+    "id": "m33",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.6511482804329239
+   },
+   {
+    "id": "m34",
+    "set": "must_abstain",
+    "category": "adjacent_detail",
+    "best_cosine": 0.655234793140579
+   },
+   {
+    "id": "m35",
+    "set": "must_abstain",
+    "category": "out_of_domain",
+    "best_cosine": 0.13235386504851987
+   },
+   {
+    "id": "m36",
+    "set": "must_abstain",
+    "category": "out_of_domain",
+    "best_cosine": 0.23771061784891523
+   },
+   {
+    "id": "m37",
+    "set": "must_abstain",
+    "category": "out_of_domain",
+    "best_cosine": 0.35884321805367536
+   },
+   {
+    "id": "m38",
+    "set": "must_abstain",
+    "category": "out_of_domain",
+    "best_cosine": 0.15631073713302612
+   },
+   {
+    "id": "m39",
+    "set": "must_abstain",
+    "category": "out_of_domain",
+    "best_cosine": 0.23241403803741745
+   },
+   {
+    "id": "m40",
+    "set": "must_abstain",
+    "category": "out_of_domain",
+    "best_cosine": 0.2487477958202362
+   }
+  ]
+ }
+}

@@ -70,7 +70,7 @@ async function openSource(citation) {
   document.getElementById("viewer-meta").textContent =
     `page ${index + 1} of ${pages.length} · characters ${citation.char_start}–${citation.char_end} · ${artifact.parser_version}`;
   document.getElementById("viewer").hidden = false;
-  mark.scrollIntoView({ block: "center", behavior: "smooth" });
+  mark.scrollIntoView({ block: "center" });
 }
 
 document.getElementById("viewer-close").addEventListener("click", () => {
