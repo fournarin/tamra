@@ -32,15 +32,16 @@ DIMENSIONS: dict[str, int] = {
 
 
 class FastEmbedProvider:
-    def __init__(self, *, model: str) -> None:
+    def __init__(self, *, model: str, cache_dir: str | None = None) -> None:
         self._model_name = model
+        self._cache_dir = cache_dir
         self._query_prefix, self._passage_prefix = PREFIXES.get(model, ("", ""))
 
     @cached_property
     def _model(self) -> Any:
         from fastembed import TextEmbedding
 
-        return TextEmbedding(self._model_name)
+        return TextEmbedding(self._model_name, cache_dir=self._cache_dir)
 
     @cached_property
     def _tokenizer(self) -> Any:

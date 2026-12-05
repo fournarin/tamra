@@ -45,11 +45,16 @@ services:
   #
   # Same image as the API, so the schema is always applied by the revision the
   # running code was built with.
+  #
+  # Built from the same Dockerfile but not tagged with the API's image name.
+  # Two services that both `build:` and both declare `image: tamra-api` race to
+  # export the same tag, and `up --build` fails with "image already exists" on
+  # whichever loses. BuildKit's layer cache makes the second build free, so
+  # only the API carries the tag.
   migrate:
     build:
       context: .
       dockerfile: Dockerfile.api
-    image: tamra-api
     command: ["alembic", "upgrade", "head"]
     environment:
       TAMRA_DATABASE_URL: postgresql+psycopg://tamra:tamra@postgres:5432/tamra

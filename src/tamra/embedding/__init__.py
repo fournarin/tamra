@@ -31,7 +31,9 @@ def get_provider() -> EmbeddingProvider:
     from tamra.embedding.fastembed import FastEmbedProvider
 
     settings = get_settings()
-    return FastEmbedProvider(model=settings.embedding_model)
+    return FastEmbedProvider(
+        model=settings.embedding_model, cache_dir=str(settings.model_cache_dir)
+    )
 
 
 __all__ = [
