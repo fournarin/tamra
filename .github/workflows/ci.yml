@@ -78,6 +78,20 @@ jobs:
       - name: Test
         run: pytest
 
+  web:
+    # Record 015: no build step, so the type check runs over the files that
+    # are served. TypeScript is a CI tool here, pinned, fetched by npx.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Type-check the web app
+        run: npx --yes -p typescript@5.6.3 tsc -p src/tamra/web/static/jsconfig.json
+      - name: Syntax-check as an ES module
+        run: node --check src/tamra/web/static/app.js
+
   compose:
     # The one-command quickstart in the README is a promise. This job proves it
     # still holds on a machine that has never seen the project.
@@ -99,6 +113,9 @@ jobs:
         run: |
           curl --fail --silent --show-error http://localhost:8000/readyz \
             | tee /dev/stderr | grep -q '"ready":true'
+
+      - name: Serve the web app
+        run: curl --fail --silent --show-error http://localhost:8000/ | grep -q '<title>tamra'
 
       - name: Logs on failure
         if: failure()

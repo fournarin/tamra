@@ -73,9 +73,19 @@ services:
       TAMRA_REDIS_URL: redis://redis:6379/0
       TAMRA_MODEL_CACHE_DIR: /app/models
       TAMRA_STORAGE_PATH: /app/data/uploads
+      # Generation runs in Ollama on the host (record 013), reached through the
+      # gateway alias below. Without it, questions still retrieve and Gate 1
+      # still abstains; answers report the generator as unavailable.
+      TAMRA_LLM_BASE_URL: ${TAMRA_LLM_BASE_URL:-http://host.docker.internal:11434}
+      TAMRA_LLM_MODEL: ${TAMRA_LLM_MODEL:-qwen2.5:3b}
+      # A local demo: requests are attributed to a demo user. The app refuses
+      # to start this way with TAMRA_ENVIRONMENT=production (record 014).
+      TAMRA_AUTH_REQUIRED: ${TAMRA_AUTH_REQUIRED:-false}
     # Uploads and model weights are shared with the worker: the API stores an
     # upload and embeds queries, the worker reads the upload and embeds chunks,
     # and both must see the same files and the same weights.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes: &app-volumes
       - uploads:/app/data/uploads
       - models:/app/models

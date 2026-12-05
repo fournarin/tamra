@@ -8,6 +8,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from tamra.api.auth import router as auth_router
 from tamra.api.chat import router as chat_router
@@ -16,6 +17,7 @@ from tamra.api.health import router as health_router
 from tamra.auth.sessions import RedisSessionStore
 from tamra.core.config import get_settings
 from tamra.ingest.queue import ArqEnqueuer
+from tamra.web import STATIC
 
 
 def create_app() -> FastAPI:
@@ -48,6 +50,8 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(documents_router)
     app.include_router(chat_router)
+    # Last, so every API route above wins over a static path of the same name.
+    app.mount("/", StaticFiles(directory=STATIC, html=True), name="web")
     return app
 
 
