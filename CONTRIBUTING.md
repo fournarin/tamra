@@ -66,16 +66,16 @@ worse — five hand-picked questions look better, the other sixty-five in the
 suite do not.
 
 ```bash
-python -m tamra.eval --suite golden          # retrieval metrics, no LLM required
-python -m tamra.eval --suite golden --full   # adds generation and abstention
+python -m tamra.eval --suite golden          # retrieval + Gate 1 sweep, no LLM required
+python -m tamra.eval --suite golden --full   # adds generation, Gate 2, and abstention
+bash scripts/retrieval-ablation.sh           # hybrid vs each retriever alone
 ```
 
 Paste the before/after table into the pull request. If a metric drops, say why
-it is an acceptable trade in the PR body. `evals/baseline.json` is committed on
+it is an acceptable trade in the PR body. `evals/results/` is committed on
 purpose, so quality changes appear in the diff and have to be approved
-deliberately rather than drifting.
-
-_(The harness lands in Phase 2. Until then this section describes intent.)_
+deliberately rather than drifting. The harness is described in
+[record 016](./docs/design/016-evaluation-harness.md).
 
 ## Corpus documents
 

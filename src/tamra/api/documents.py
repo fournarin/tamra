@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from tamra.api.deps import get_enqueuer, storage_dep
 from tamra.api.sse import SSE_HEADERS, event
+from tamra.audit import record
 from tamra.auth.deps import CurrentUser
 from tamra.core.config import get_settings
 from tamra.db.models import TERMINAL_STATES, Document, IngestJob
@@ -147,12 +148,20 @@ async def upload(
             filename=x_filename,
             mime=mime,
             idempotency_key=idempotency_key,
-            uploaded_by=user.id if user else None,
+            uploaded_by=user.id,
         )
     except EmptyUpload as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
 
     if result.created and result.job is not None:
+        await record(
+            session,
+            actor_id=user.id,
+            action="document.upload",
+            subject=("document", result.document.id),
+            detail={"filename": x_filename, "bytes": len(body)},
+        )
+        await session.commit()
         await enqueuer.enqueue(result.job.id)
     else:
         response.status_code = status.HTTP_200_OK
