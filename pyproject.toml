@@ -63,6 +63,9 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 100
+# A non-editable install (CI's) leaves a copy of src/ under build/, where the
+# per-file ignores below do not match its paths.
+extend-exclude = ["build"]
 target-version = "py312"
 src = ["src", "tests"]
 
