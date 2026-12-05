@@ -47,6 +47,23 @@ class FastEmbedProvider:
     def _tokenizer(self) -> Any:
         return self._model.model.tokenizer
 
+    @cached_property
+    def _counter(self) -> Any:
+        """An untruncated copy of the model's tokenizer, for counting only.
+
+        The model's own tokenizer truncates at its input limit, so counting
+        with it can never report more than 128 — measured: a 1,000-token text
+        counted as exactly 128. The chunker would then see every oversize
+        child as fitting, and the embedder would silently drop its tail: the
+        failure record 009 exists to prevent, reintroduced by the counter.
+        """
+        from tokenizers import Tokenizer
+
+        counter = Tokenizer.from_str(self._tokenizer.to_str())
+        counter.no_truncation()
+        counter.no_padding()
+        return counter
+
     @property
     def dimensions(self) -> int:
         # From the table rather than from the loaded model: the width decides
@@ -81,7 +98,7 @@ class FastEmbedProvider:
         return normalise(vectors[0].tolist())
 
     def count_tokens(self, text: str) -> int:
-        return len(self._tokenizer.encode(text).ids)
+        return len(self._counter.encode(text).ids)
 
     def check_width(self, *, expected: int) -> None:
         check_width(self, expected=expected)

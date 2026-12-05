@@ -32,4 +32,6 @@ was captured.
 
 | File | Kind | Origin | Basis | Version / effective | Retrieved |
 | --- | --- | --- | --- | --- | --- |
-| _(empty — populated in Phase 1)_ | | | | | |
+| `tharawadi-undergraduate-regulation.md` | Synthetic regulation | Written for this project ([record 010](../../docs/design/010-synthetic-corpus.md)); Tharawadi University is fictional | Original work, MIT with the repository | fictional "พ.ศ. 2567" | 2026-12-05 (written) |
+| `silathong-undergraduate-regulation.md` | Synthetic regulation | Written for this project (record 010); Silathong University is fictional | Original work, MIT with the repository | fictional "พ.ศ. 2566" | 2026-12-05 (written) |
+| `wanalai-undergraduate-regulation.md` | Synthetic regulation, Thai digits | Written for this project (record 010); Wanalai University is fictional | Original work, MIT with the repository | fictional "พ.ศ. ๒๕๖๘" | 2026-12-05 (written) |

@@ -25,7 +25,11 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY alembic.ini ./
 COPY alembic/ ./alembic/
 
-RUN useradd --create-home --uid 10001 tamra && chown -R tamra /app
+# Mount points for the shared volumes in docker-compose.yml. Created here so a
+# fresh named volume inherits this ownership instead of root's.
+RUN useradd --create-home --uid 10001 tamra \
+    && mkdir -p /app/models /app/data/uploads \
+    && chown -R tamra /app
 USER tamra
 
 EXPOSE 8000

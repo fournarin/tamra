@@ -101,3 +101,19 @@ def test_it_ranks_the_right_clause_first(provider: FastEmbedProvider) -> None:
 
     assert scores.index(max(scores)) == 0
     assert scores[2] == min(scores)
+
+
+def test_counting_is_not_capped_at_the_input_limit(provider: FastEmbedProvider) -> None:
+    """The model's tokenizer truncates, so counting with it returned exactly 128
+    for any long text — and the chunker could never see an oversize child."""
+    long = "นักศึกษาต้องลงทะเบียนเรียนไม่น้อยกว่าเก้าหน่วยกิต " * 40
+
+    assert provider.count_tokens(long) > provider.max_input_tokens
+
+
+def test_counting_does_not_disturb_the_model_truncation(provider: FastEmbedProvider) -> None:
+    long = "ข้อ 21 " * 400
+    provider.count_tokens(long)
+
+    assert len(provider.embed_passages([long])[0]) == 384
+    assert provider.max_input_tokens == 128

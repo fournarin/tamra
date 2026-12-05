@@ -12,13 +12,19 @@ development one.
 import os
 import uuid
 from collections.abc import AsyncIterator, Callable, Iterator
+from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 import pytest
 import sqlalchemy as sa
 from alembic import command
 from alembic.config import Config
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from tamra.core.config import get_settings
 from tamra.db.session import get_engine
@@ -125,3 +131,48 @@ async def session(test_database_url: str) -> AsyncIterator[AsyncSession]:
             yield db_session
         await transaction.rollback()
     await engine.dispose()
+
+
+# Every table the application writes. Truncated after tests that commit, since
+# those cannot use the rolled-back `session` fixture: the code under test opens
+# its own sessions and must see committed rows.
+_TABLES = (
+    "audit_log, message_citations, messages, chat_sessions, ingest_jobs, chunks, documents, users"
+)
+
+
+@pytest.fixture
+async def db_engine(test_database_url: str) -> AsyncIterator[AsyncEngine]:
+    """An engine on the test database whose committed rows are wiped afterwards."""
+    engine = create_async_engine(test_database_url)
+    yield engine
+    async with engine.begin() as conn:
+        await conn.execute(sa.text(f"TRUNCATE {_TABLES} CASCADE"))
+    await engine.dispose()
+
+
+@pytest.fixture
+def configure(tmp_path: Path) -> Iterator[Callable[..., None]]:
+    """Set TAMRA_* settings for one test and restore them afterwards."""
+    saved = dict(os.environ)
+
+    def apply(**values: object) -> None:
+        for key, value in values.items():
+            os.environ[f"TAMRA_{key.upper()}"] = str(value)
+        _clear_caches()
+
+    apply(storage_path=tmp_path / "storage", sse_poll_seconds=0.02)
+    yield apply
+    os.environ.clear()
+    os.environ.update(saved)
+    _clear_caches()
+
+
+def _clear_caches() -> None:
+    from tamra.db.session import get_sessionmaker
+    from tamra.storage import get_storage
+
+    get_settings.cache_clear()
+    get_engine.cache_clear()
+    get_sessionmaker.cache_clear()
+    get_storage.cache_clear()

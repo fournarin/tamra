@@ -30,6 +30,9 @@ dependencies = [
     # sentence-transformers and torch, spent before any weights are fetched.
     # Design record 009.
     "fastembed>=0.8",
+    # Async-native job queue over the Redis already in the stack. Design
+    # records 001 and 011.
+    "arq>=0.26",
 ]
 
 [project.optional-dependencies]
@@ -97,7 +100,7 @@ concurrency = ["thread", "greenlet"]
 [[tool.mypy.overrides]]
 # PyThaiNLP ships no type information. tamra.text is typed at its own boundary,
 # so the untyped surface stops at one module instead of spreading to callers.
-module = ["pythainlp.*", "fastembed.*"]
+module = ["pythainlp.*", "fastembed.*", "tokenizers.*", "arq.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
