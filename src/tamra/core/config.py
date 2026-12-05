@@ -49,6 +49,13 @@ class Settings(BaseSettings):
         default="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
         description="Embedding profile. Changing the width requires a migration.",
     )
+    # Where downloaded model weights live. Anchored and gitignored (`/models/`).
+    # fastembed's own default is the system temp directory, which a CI cache
+    # cannot name stably and a container loses on every restart.
+    model_cache_dir: Path = Field(
+        default=Path("models"),
+        description="Download cache for embedding model weights.",
+    )
     storage_path: Path = Field(
         default=Path("data/uploads"),
         description="Root for uploaded originals and extracted-text artifacts.",

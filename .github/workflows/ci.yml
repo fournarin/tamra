@@ -35,6 +35,11 @@ jobs:
 
     env:
       TAMRA_DATABASE_URL: postgresql+psycopg://tamra:tamra@localhost:5432/tamra
+      # Record 009's measurements are pinned in tests/embedding/test_fastembed.py
+      # and need the real model. Cached below, so they run on every push rather
+      # than only on a laptop that happens to have the weights.
+      TAMRA_TEST_REAL_MODEL: "1"
+      TAMRA_MODEL_CACHE_DIR: ${{ github.workspace }}/models
 
     steps:
       - uses: actions/checkout@v7
@@ -52,6 +57,15 @@ jobs:
           uv venv
           uv pip install ".[dev]"
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      # Keyed on the profile, not on pyproject.toml: the weights only change when
+      # the model name does, and a dependency bump that invalidated a 220 MB
+      # cache would pay the download for nothing.
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: fastembed-paraphrase-multilingual-MiniLM-L12-v2-v1
 
       - name: Lint
         run: |

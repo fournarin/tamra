@@ -5,10 +5,10 @@ contradicted something the repository asserted. They are pinned so that a model
 or runtime change makes the record stale *loudly* rather than leaving it
 describing a system that no longer behaves that way.
 
-**These download the model and CI does not run them.** Set
-``TAMRA_TEST_REAL_MODEL=1`` to include them. That is a gap, not a design: the
-claims most worth guarding are the ones a fresh checkout does not check. Caching
-the model in the workflow is what would close it.
+**These download the model.** CI runs them: the workflow caches the model
+directory and sets ``TAMRA_TEST_REAL_MODEL=1``, so a model or runtime change
+turns the build red. Locally they are skipped unless that variable is set,
+purely so a first ``pytest`` does not start with a 220 MB download.
 """
 
 import math
@@ -16,6 +16,7 @@ import os
 
 import pytest
 
+from tamra.core.config import get_settings
 from tamra.embedding.fastembed import DIMENSIONS, FastEmbedProvider
 
 pytestmark = pytest.mark.skipif(
@@ -28,7 +29,7 @@ DEFAULT = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 @pytest.fixture(scope="module")
 def provider() -> FastEmbedProvider:
-    return FastEmbedProvider(model=DEFAULT)
+    return FastEmbedProvider(model=DEFAULT, cache_dir=str(get_settings().model_cache_dir))
 
 
 def test_the_declared_width_is_the_width_it_emits(provider: FastEmbedProvider) -> None:
