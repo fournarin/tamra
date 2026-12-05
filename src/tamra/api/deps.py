@@ -3,6 +3,7 @@
 from fastapi import Request
 
 from tamra.embedding import EmbeddingProvider, get_provider
+from tamra.generation import Generator, get_generator
 from tamra.ingest.queue import Enqueuer
 from tamra.storage import StorageBackend, get_storage
 
@@ -20,4 +21,8 @@ def provider_dep() -> EmbeddingProvider:
     return get_provider()
 
 
-__all__ = ["get_enqueuer", "provider_dep", "storage_dep"]
+def generator_dep() -> Generator:
+    return get_generator()
+
+
+__all__ = ["generator_dep", "get_enqueuer", "provider_dep", "storage_dep"]

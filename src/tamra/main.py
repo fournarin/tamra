@@ -9,19 +9,29 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from tamra.api.auth import router as auth_router
+from tamra.api.chat import router as chat_router
 from tamra.api.documents import router as documents_router
 from tamra.api.health import router as health_router
+from tamra.auth.sessions import RedisSessionStore
 from tamra.core.config import get_settings
 from tamra.ingest.queue import ArqEnqueuer
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    # A guard, not a warning in a log: an open demo setting must not reach a
+    # production deployment by accident (record 014).
+    if settings.environment == "production" and not settings.auth_required:
+        raise RuntimeError(
+            "refusing to start: TAMRA_AUTH_REQUIRED=false with TAMRA_ENVIRONMENT=production"
+        )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
         await app.state.enqueuer.close()
+        await app.state.sessions.close()
 
     app = FastAPI(
         title="tamra",
@@ -32,7 +42,12 @@ def create_app() -> FastAPI:
     # Connects lazily, so the API boots and reports readiness without Redis.
     app.state.enqueuer = ArqEnqueuer(settings.redis_url)
     app.include_router(health_router)
+    app.state.sessions = RedisSessionStore(
+        settings.redis_url, ttl_seconds=settings.session_ttl_seconds
+    )
+    app.include_router(auth_router)
     app.include_router(documents_router)
+    app.include_router(chat_router)
     return app
 
 

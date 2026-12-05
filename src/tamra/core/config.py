@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environment = Literal["local", "ci", "production"]
@@ -64,6 +64,44 @@ class Settings(BaseSettings):
         default=0.5,
         description="How often a job-progress stream re-reads the job row (record 011).",
     )
+    # --- Retrieval (records 003, 012) -------------------------------------
+    dense_limit: int = 50
+    lexical_limit: int = 50
+    fused_limit: int = 20
+    rrf_k: int = Field(default=60, description="RRF constant; folklore until swept.")
+    lexical_mode: Literal["or", "and"] = "or"
+    # Set by the sweep in record 017 under record 016's rule, not by hand. A new
+    # corpus or embedding profile needs a new sweep, not a new guess.
+    relevance_floor: float = Field(
+        default=0.65,
+        description="Gate 1: minimum best cosine among fused candidates (records 012, 017).",
+    )
+
+    # --- Generation (record 013) ------------------------------------------
+    llm_provider: Literal["ollama", "openai"] = "ollama"
+    llm_base_url: str = "http://localhost:11434"
+    llm_model: str = "qwen2.5:3b"
+    llm_api_key: SecretStr | None = None
+    llm_num_ctx: int = 8192
+    # A cap on output, so a model that loops spends tokens up to here rather
+    # than the whole deadline. Regulation answers are a few sentences.
+    llm_max_tokens: int = 512
+    llm_read_timeout_seconds: float = 60.0
+    llm_timeout_seconds: float = Field(
+        default=180.0, description="Deadline for one whole answer, start to finish."
+    )
+    evidence_budget_bytes: int = Field(
+        default=12_000, description="UTF-8 bytes of evidence; bounds tokens from above."
+    )
+    max_passages: int = 8
+
+    # --- Auth (record 014) --------------------------------------------------
+    auth_required: bool = Field(
+        default=True,
+        description="False attributes anonymous requests to a demo user; refused in production.",
+    )
+    session_ttl_seconds: int = 12 * 3600
+
     storage_path: Path = Field(
         default=Path("data/uploads"),
         description="Root for uploaded originals and extracted-text artifacts.",

@@ -34,6 +34,7 @@ write, the design isn't ready.
 | [014](./014-chat-and-authentication.md) | Chat sessions and authentication | Accepted |
 | [015](./015-web-app.md) | The web app has no build step | Accepted |
 | [016](./016-evaluation-harness.md) | The evaluation harness | Accepted |
+| [017](./017-gate-1-floor-calibrated.md) | The Gate 1 floor, set by the first sweep | Accepted |
 
 002 and 003 were written as a pair. The schema is decided by what retrieval
 needs at query time, so designing them apart would have meant designing one of
@@ -70,3 +71,7 @@ answerable question from an unanswerable one. 012 says which score the floor
 reads instead and why. 013 reconciles streaming with the promise that an
 uncited answer is never shown. 014 departs from the issue it implements — no
 JWT, no argon2 — and says why writing the record changed the answer.
+
+017 is the first record written from measurements the project itself produced:
+it finishes the floor 003 and 012 left open, using the rule 016 fixed in
+advance, and checks two of 012's choices against an ablation.

@@ -33,6 +33,12 @@ dependencies = [
     # Async-native job queue over the Redis already in the stack. Design
     # records 001 and 011.
     "arq>=0.26",
+    # The client for the Redis already in the stack, used directly for login
+    # sessions (record 014) as well as through arq.
+    "redis>=5.0",
+    # One streamed POST to the generator, async and cancellable. Was already a
+    # dev dependency for the test client. Design record 013.
+    "httpx>=0.27",
 ]
 
 [project.optional-dependencies]
@@ -40,7 +46,6 @@ dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
-    "httpx>=0.27",
     "ruff>=0.8",
     "mypy>=1.13",
     # Builds the fixture PDFs in-process. A checked-in binary would be a
@@ -77,6 +82,13 @@ known-first-party = ["tamra"]
 # reformatting generated output invites hand-editing it for style — which is
 # how a migration diverges from the model it came from.
 "alembic/versions/*.py" = ["E501"]
+# Markdown table rows for the results summary. Splitting a row across string
+# fragments to satisfy the limit makes the table harder to read in the source
+# than in the output.
+"src/tamra/eval/__main__.py" = ["E501"]
+# Thai digits and full-width punctuation in test strings are the inputs under
+# test (record 005's digit folding, Gate 2's marker parsing), not typos.
+"tests/**" = ["RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 python_version = "3.12"

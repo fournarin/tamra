@@ -7,6 +7,7 @@ the choice is still a configuration change.
 """
 
 from functools import lru_cache
+from pathlib import Path
 
 from tamra.core.config import get_settings
 from tamra.storage.base import (
@@ -30,11 +31,23 @@ def get_storage() -> StorageBackend:
     return LocalDiskStorage(get_settings().storage_path)
 
 
+def storage_at(root: Path) -> StorageBackend:
+    """The default backend rooted somewhere other than the configured path.
+
+    For the evaluation harness, which indexes into a scratch directory so a run
+    never touches the development store.
+    """
+    from tamra.storage.local import LocalDiskStorage
+
+    return LocalDiskStorage(root)
+
+
 __all__ = [
     "ObjectNotFound",
     "StorageBackend",
     "StorageError",
     "content_key",
     "get_storage",
+    "storage_at",
     "validate_key",
 ]
