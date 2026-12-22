@@ -8,7 +8,7 @@ Every earlier record ends by deferring something to "Phase 2": the floor value
 ([003](./003-retrieval-and-grounding.md), [012](./012-hybrid-retrieval-and-gate-1.md)),
 whether the segmenter limits recall ([005](./005-thai-text-preprocessing.md)),
 whether 128-token children fragment too much ([009](./009-embedding-profile.md)),
-the lexical query mode (012). `CLAUDE.md` forbids calling a retrieval change an
+the lexical query mode (012). `CONTRIBUTING.md` forbids calling a retrieval change an
 improvement without before/after figures. None of that means anything until a
 harness exists, and its design decides which claims it can support.
 
@@ -30,7 +30,7 @@ refuses everything never answers wrongly.
   not exist; a detail adjacent to something the corpus covers but not covered;
   and questions outside the domain entirely.
 
-The must-abstain set is not smaller than the answerable one, per `CLAUDE.md`.
+The must-abstain set is not smaller than the answerable one, per `CONTRIBUTING.md`.
 
 ### Scoring is deterministic; no model judges another
 
