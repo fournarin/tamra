@@ -10,7 +10,7 @@ ceremony.
 uv venv && source .venv/bin/activate
 uv pip install -e ".[dev]"
 pre-commit install
-docker compose up -d --wait
+docker compose up -d --build --wait
 ```
 
 ## The loop
@@ -89,6 +89,35 @@ bash scripts/pre-publish-check.sh
 
 The reasoning is in
 [design record 000](./docs/design/000-clean-room-protocol.md).
+
+## Things that already bit, so they don't bite twice
+
+Each of these cost an evening once. They are written down so they cost
+nobody another.
+
+- **Compose publishes 5433/6380, not 5432/6379.** A locally installed Postgres
+  binds `127.0.0.1:5432` specifically, which beats Docker's `*:5432`, and the
+  resulting `role "tamra" does not exist` reads like a credentials problem.
+- **`.gitignore` patterns are anchored (`/models/`).** Unanchored, `models/`
+  also matched `src/tamra/db/models/` and kept the whole ORM package out of the
+  repository while it sat happily in the working tree. `tests/test_packaging.py`
+  guards this now.
+- **`known-first-party` is declared, not inferred.** Ruff's inference disagreed
+  between an editable local install and CI's built one, on the same version.
+- **CI installs into a venv**, not `--system` — the runner's Python is
+  externally managed (PEP 668).
+- **Alembic autogenerate does not emit `CREATE EXTENSION`.** The `vector`
+  extension line in `alembic/versions/0001_*.py` is hand-written and a later
+  regeneration will drop it.
+- **`docker compose up -d` does not rebuild.** A stale image serves old code
+  while the working tree looks current. The symptom was `/readyz` returning
+  `{"ready": true, "checks": {}}` — a response shape the source had not
+  contained for a day. The README quick start, CI and the setup above all
+  pass `--build`.
+- **Nothing applies migrations unless something is told to.** The container path
+  had no `alembic upgrade head` in it at all, so `docker compose up --wait`
+  reported a healthy stack whose `/readyz` was 503 forever. The `migrate`
+  service owns this now, and CI asserts `"ready":true` rather than liveness.
 
 ## Definition of done
 

@@ -23,6 +23,9 @@ node_modules/
 # they are working notes rather than project documentation.
 # Warning: `git clean -xdf` deletes ignored files, including these.
 /.notes/
+/CLAUDE.md
+/AGENTS.md
+/.claude/
 
 # Ingested artifacts and downloaded model weights — never commit these.
 # Anchored to the repository root: an unanchored `models/` also matched

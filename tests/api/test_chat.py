@@ -2,7 +2,7 @@
 
 The generator is scripted, so each test states exactly what the model said and
 asserts what the user is allowed to see. Abstentions outnumber answers here on
-purpose — CLAUDE.md: test the refusal path at least as hard as the answer path.
+purpose — CONTRIBUTING.md: test the refusal path at least as hard as the answer path.
 """
 
 import json
