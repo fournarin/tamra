@@ -62,7 +62,7 @@ jobs:
       # the model name does, and a dependency bump that invalidated a 220 MB
       # cache would pay the download for nothing.
       - name: Cache embedding model
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: models
           key: fastembed-paraphrase-multilingual-MiniLM-L12-v2-v1
